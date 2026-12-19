@@ -33,7 +33,15 @@ try{ if(window.gsShell && typeof window.gsShell.alert === 'function'){ window.al
 
 <script>document.documentElement.classList.add("gs-boot");addEventListener("load",function(){setTimeout(function(){document.documentElement.classList.remove("gs-boot")},0)});</script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="GEARSELECT">
+  <meta name="application-name" content="GEARSELECT">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>Gearbox select</title>
 <style>
 :root{
@@ -2021,6 +2029,116 @@ html[data-applayout="process"][data-surface="ios"] .panel,html[data-applayout="p
 :root[data-surface="ios"] .gk-btn,:root[data-surface="ios"] .gk-state{border-radius:9px;}
 :root[data-surface="ios"] .gk-menu{border:1px solid var(--ig-bd);border-radius:14px;background:var(--ig-hi);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);}
 :root[data-surface="ios"] .gk-mi{border-radius:9px!important;}
+
+/* ===== GEARSELECT adaptive PWA layer ===== */
+:root { --gs-safe-top: env(safe-area-inset-top, 0px); --gs-safe-bottom: env(safe-area-inset-bottom, 0px); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-width: 320px; overscroll-behavior-y: contain; }
+button, input, select, textarea { font: inherit; }
+button, [role="button"], select, input, textarea { touch-action: manipulation; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--teal) 55%, transparent); outline-offset: 2px; }
+img, svg, canvas { max-width: 100%; }
+.tbl-wrap, .sh-stages .stg-wrap { max-width: 100%; -webkit-overflow-scrolling: touch; }
+.tab-bar { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.tab-bar .tab-btn { flex: 0 0 auto; white-space: nowrap; }
+.tab-bar .gs-scope-chip { flex: 0 0 auto; }
+.field select, .field input, .shaft-scope input, .shaft-scope select { max-width: 100%; }
+#gsPwaInstall {
+  position: fixed; right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 1000;
+  display: none; align-items: center; gap: 9px; min-height: 46px;
+  padding: 0 16px; border: 0; border-radius: 999px; color: #fff;
+  background: #0f766e; box-shadow: 0 8px 28px rgba(15, 23, 42, .24);
+  font: 650 13px/1.2 system-ui, sans-serif; cursor: pointer;
+}
+#gsPwaInstall.visible { display: inline-flex; }
+#gsPwaInstall svg { width: 18px; height: 18px; flex: 0 0 auto; }
+#gsPwaHint {
+  position: fixed; left: 12px; right: 12px;
+  bottom: max(72px, calc(env(safe-area-inset-bottom, 0px) + 68px));
+  z-index: 999; display: none; padding: 14px 16px; border: 1px solid var(--line);
+  border-radius: 14px; color: var(--ink); background: var(--paper-2);
+  box-shadow: 0 12px 36px rgba(15,23,42,.18); font: 13px/1.5 system-ui,sans-serif;
+}
+#gsPwaHint.visible { display: block; }
+#gsPwaHint button { float: right; border: 0; background: transparent; color: inherit; font-size: 20px; cursor: pointer; }
+@media (max-width: 760px) {
+  body { font-size: 14px; padding-bottom: calc(10px + var(--gs-safe-bottom)); }
+  .wrap { width: 100%; max-width: none; padding-left: 12px !important; padding-right: 12px !important; }
+  header.top { padding-top: calc(10px + var(--gs-safe-top)); }
+  header.top .wrap { align-items: center; }
+  .brandmark { min-width: 0; }
+  .brandmark .logo { flex: 0 0 38px; width: 38px; height: 38px; }
+  .brandmark h1 { font-size: clamp(16px, 4.5vw, 19px); }
+  .brandmark .sub { font-size: 11px; }
+  .header-actions { width: 100%; justify-content: flex-start; gap: 7px; }
+  .header-actions > * { max-width: 100%; }
+  .header-actions .hbtn, .header-actions .theme-toggle { min-height: 42px; }
+  .tab-bar {
+    top: 0; z-index: 80; padding: 0 10px !important; margin-bottom: 14px !important;
+    gap: 4px; scroll-snap-type: x proximity; background: var(--paper-2);
+    padding-top: 0;
+  }
+  .tab-bar .tab-btn { min-height: 48px; padding: 11px 13px; font-size: 12px; scroll-snap-align: start; }
+  .tab-bar .tab-btn svg { width: 15px; height: 15px; }
+  .tab-bar .btn-combined { margin: 5px 0; }
+  .tab-content > .wrap { padding-top: 0; }
+  section.panel { margin-bottom: 12px; }
+  section.panel .panel-head { padding: 13px 14px; }
+  .panel-body { padding: 14px !important; }
+  .form-grid { grid-template-columns: minmax(0,1fr) !important; }
+  .type-grid { grid-template-columns: minmax(0,1fr) !important; }
+  .field input, .field select, .shaft-scope input, .shaft-scope select {
+    min-height: 46px !important; font-size: 16px !important;
+  }
+  .btn, .shaft-scope button { min-height: 44px; }
+  .btn-row { grid-template-columns: minmax(0,1fr) !important; }
+  .btn-row .btn { width: 100%; }
+  .readout { gap: 12px; padding: 13px; }
+  .readout .ro-item .v { font-size: 17px; }
+  .tbl-wrap { overflow-x: auto !important; border-radius: 10px; }
+  table.results { min-width: 880px; }
+  .cc-body { grid-template-columns: minmax(0,1fr) !important; }
+  .sh-layout { grid-template-columns: minmax(0,1fr) !important; }
+  .sh-kpis, .ag-kpis { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .shaft-scope { padding: 0 !important; }
+  .shaft-scope .header { margin: 0 0 14px !important; padding: 17px !important; border-radius: 12px; }
+  .shaft-scope .header h1 { font-size: 20px !important; }
+  .shaft-scope .card { padding: 14px !important; }
+  .shaft-scope .modebar { display: flex !important; flex-direction: row !important; width: 100%; }
+  .shaft-scope .modebar button { min-width: 0 !important; flex: 1 1 0 !important; padding: 10px 8px !important; font-size: 12px !important; }
+  .modal-bg, .history-detail-modal { padding: 8px !important; }
+  .modal, .history-detail { width: 100% !important; max-height: calc(100dvh - 16px) !important; }
+  .modal-body, .hd-body { overflow-x: auto; }
+  .hd-meta { grid-template-columns: minmax(0,1fr) !important; }
+  .history-toolbar .btn { width: auto; }
+  .history-item .hi-top { gap: 7px; }
+  .report-page { max-width: 100%; overflow-wrap: anywhere; }
+}
+@media (max-width: 420px) {
+  .wrap { padding-left: 9px !important; padding-right: 9px !important; }
+  .brandmark .sub { max-width: 230px; }
+  .header-actions { gap: 5px; }
+  .header-actions .hbtn, .header-actions .theme-toggle { padding: 7px 9px; font-size: 11px; }
+  .panel-head h2 { font-size: 13px; }
+  .panel-body { padding: 11px !important; }
+  .sh-kpis, .ag-kpis { gap: 7px !important; }
+  .sh-kpi { padding: 10px !important; }
+  .sh-kpi .v, .ag-kpi .v { font-size: 18px !important; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .wrap { max-width: 100%; padding-left: 18px; padding-right: 18px; }
+  .form-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .sh-layout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+}
+@media (display-mode: standalone) {
+  header.top { padding-top: calc(12px + var(--gs-safe-top)); }
+  body { padding-bottom: var(--gs-safe-bottom); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
 </style>
 <script>try{(function(){var D={surface:"solid",skin:"ios",layout:"wide",density:"cozy",font:"default",fsize:"m",corners:"default",nav:"top",tstyle:"grid",motion:"on",bg:"gradient",start:"home",gwall:"aurora",gstr:"medium",cards:"soft",tabs:"line",stagelay:"cards",kpi:"color"},u={};try{u=JSON.parse(localStorage.getItem("gearselect-ui")||"{}")}catch(e){}try{var a=JSON.parse(localStorage.getItem("gearselect-admin-cfg")||"null");if(a&&a.config&&a.config.locks&&a.config.locks.appearance&&a.config.push&&a.config.push.ui&&sessionStorage.getItem("gs-admin-ok")!=="1")u=a.config.push.ui;}catch(e){}var r=document.documentElement;for(var k in D)r.dataset[k]=u[k]||D[k];r.dataset.surface=(u.surface==="ios"?"ios":"solid");})();}catch(e){}</script>
 <script>var GS_IMP_ABBR = {ANCHOR:'ANC.', MIG:'MIG', KICKER:'PK', PBT:'PBT', HE:'HE', BK:'BK', PROP:'PROP.', PADDLE:'PADDLE', RUSHTON:'RUSHTON', PFAUDLER:'PFAUDLER', RIBBON:'RIBBON', DISPA:'DISP.', DISPB:'DISP.', CONCAVE:'CONCAVE', CUSTOM:'CUSTOM'};
@@ -11312,5 +11430,54 @@ new MutationObserver(() => { try{ paint(); }catch(e){} }).observe(document.docum
 })();
 
 </script>
+
+<!-- GEARSELECT PWA install support -->
+<button id="gsPwaInstall" type="button" aria-label="Install GEARSELECT">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg>
+  Install GEARSELECT
+</button>
+<div id="gsPwaHint" role="status" aria-live="polite">
+  <button type="button" aria-label="Close install instructions" onclick="this.parentElement.classList.remove('visible')">×</button>
+  <b>Install GEARSELECT on iPhone/iPad</b><br>
+  Tap <b>Share</b> in Safari, then choose <b>Add to Home Screen</b> and tap <b>Add</b>.
+</div>
+<script>
+(function(){
+  const installBtn = document.getElementById('gsPwaInstall');
+  const hint = document.getElementById('gsPwaHint');
+  if(!installBtn) return;
+  let deferredPrompt = null;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if(isStandalone) return;
+  if(isIOS){
+    installBtn.classList.add('visible');
+    installBtn.addEventListener('click', () => hint && hint.classList.toggle('visible'));
+  }
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredPrompt = event;
+    installBtn.classList.add('visible');
+  });
+  installBtn.addEventListener('click', async () => {
+    if(!deferredPrompt) return;
+    deferredPrompt.prompt();
+    try { await deferredPrompt.userChoice; } catch(e) {}
+    deferredPrompt = null;
+    installBtn.classList.remove('visible');
+  });
+  window.addEventListener('appinstalled', () => {
+    installBtn.classList.remove('visible');
+    if(hint) hint.classList.remove('visible');
+  });
+  // Service workers require HTTPS (or localhost). LAN HTTP remains fully usable as a responsive website.
+  if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', {scope: './'}).catch(err => console.warn('GEARSELECT offline support unavailable:', err));
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
