@@ -3,7 +3,7 @@
 <head>
 <script>
 /* GEARSELECT SELF-UPDATE LOADER — must stay the first script. Build id below is compared with installed updates. */
-window.GS_BUILD = '2026.12.16.1'; window.GS_APP_VERSION = '1.2.3';
+window.GS_BUILD = '2026.12.21.2'; window.GS_APP_VERSION = '1.3.0';
 try{ if(window.gsShell && typeof window.gsShell.alert === 'function'){ window.alert = function(m){ window.gsShell.alert(String(m == null ? '' : m)); }; window.confirm = function(m){ return !!window.gsShell.confirm(String(m == null ? '' : m)); }; } }catch(e){}
 (function(){
   var BUILD = window.GS_BUILD;
@@ -33,15 +33,7 @@ try{ if(window.gsShell && typeof window.gsShell.alert === 'function'){ window.al
 
 <script>document.documentElement.classList.add("gs-boot");addEventListener("load",function(){setTimeout(function(){document.documentElement.classList.remove("gs-boot")},0)});</script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0f766e">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="GEARSELECT">
-  <meta name="application-name" content="GEARSELECT">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#1f2933"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>Gearbox select</title>
 <style>
 :root{
@@ -2030,115 +2022,259 @@ html[data-applayout="process"][data-surface="ios"] .panel,html[data-applayout="p
 :root[data-surface="ios"] .gk-menu{border:1px solid var(--ig-bd);border-radius:14px;background:var(--ig-hi);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);}
 :root[data-surface="ios"] .gk-mi{border-radius:9px!important;}
 
-/* ===== GEARSELECT adaptive PWA layer ===== */
-:root { --gs-safe-top: env(safe-area-inset-top, 0px); --gs-safe-bottom: env(safe-area-inset-bottom, 0px); }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { min-width: 320px; overscroll-behavior-y: contain; }
-button, input, select, textarea { font: inherit; }
-button, [role="button"], select, input, textarea { touch-action: manipulation; }
-:focus-visible { outline: 3px solid color-mix(in srgb, var(--teal) 55%, transparent); outline-offset: 2px; }
-img, svg, canvas { max-width: 100%; }
-.tbl-wrap, .sh-stages .stg-wrap { max-width: 100%; -webkit-overflow-scrolling: touch; }
-.tab-bar { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
-.tab-bar .tab-btn { flex: 0 0 auto; white-space: nowrap; }
-.tab-bar .gs-scope-chip { flex: 0 0 auto; }
-.field select, .field input, .shaft-scope input, .shaft-scope select { max-width: 100%; }
-#gsPwaInstall {
-  position: fixed; right: max(16px, env(safe-area-inset-right, 0px));
-  bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 1000;
-  display: none; align-items: center; gap: 9px; min-height: 46px;
-  padding: 0 16px; border: 0; border-radius: 999px; color: #fff;
-  background: #0f766e; box-shadow: 0 8px 28px rgba(15, 23, 42, .24);
-  font: 650 13px/1.2 system-ui, sans-serif; cursor: pointer;
-}
-#gsPwaInstall.visible { display: inline-flex; }
-#gsPwaInstall svg { width: 18px; height: 18px; flex: 0 0 auto; }
-#gsPwaHint {
-  position: fixed; left: 12px; right: 12px;
-  bottom: max(72px, calc(env(safe-area-inset-bottom, 0px) + 68px));
-  z-index: 999; display: none; padding: 14px 16px; border: 1px solid var(--line);
-  border-radius: 14px; color: var(--ink); background: var(--paper-2);
-  box-shadow: 0 12px 36px rgba(15,23,42,.18); font: 13px/1.5 system-ui,sans-serif;
-}
-#gsPwaHint.visible { display: block; }
-#gsPwaHint button { float: right; border: 0; background: transparent; color: inherit; font-size: 20px; cursor: pointer; }
-@media (max-width: 760px) {
-  body { font-size: 14px; padding-bottom: calc(10px + var(--gs-safe-bottom)); }
-  .wrap { width: 100%; max-width: none; padding-left: 12px !important; padding-right: 12px !important; }
-  header.top { padding-top: calc(10px + var(--gs-safe-top)); }
-  header.top .wrap { align-items: center; }
-  .brandmark { min-width: 0; }
-  .brandmark .logo { flex: 0 0 38px; width: 38px; height: 38px; }
-  .brandmark h1 { font-size: clamp(16px, 4.5vw, 19px); }
-  .brandmark .sub { font-size: 11px; }
-  .header-actions { width: 100%; justify-content: flex-start; gap: 7px; }
-  .header-actions > * { max-width: 100%; }
-  .header-actions .hbtn, .header-actions .theme-toggle { min-height: 42px; }
-  .tab-bar {
-    top: 0; z-index: 80; padding: 0 10px !important; margin-bottom: 14px !important;
-    gap: 4px; scroll-snap-type: x proximity; background: var(--paper-2);
-    padding-top: 0;
-  }
-  .tab-bar .tab-btn { min-height: 48px; padding: 11px 13px; font-size: 12px; scroll-snap-align: start; }
-  .tab-bar .tab-btn svg { width: 15px; height: 15px; }
-  .tab-bar .btn-combined { margin: 5px 0; }
-  .tab-content > .wrap { padding-top: 0; }
-  section.panel { margin-bottom: 12px; }
-  section.panel .panel-head { padding: 13px 14px; }
-  .panel-body { padding: 14px !important; }
-  .form-grid { grid-template-columns: minmax(0,1fr) !important; }
-  .type-grid { grid-template-columns: minmax(0,1fr) !important; }
-  .field input, .field select, .shaft-scope input, .shaft-scope select {
-    min-height: 46px !important; font-size: 16px !important;
-  }
-  .btn, .shaft-scope button { min-height: 44px; }
-  .btn-row { grid-template-columns: minmax(0,1fr) !important; }
-  .btn-row .btn { width: 100%; }
-  .readout { gap: 12px; padding: 13px; }
-  .readout .ro-item .v { font-size: 17px; }
-  .tbl-wrap { overflow-x: auto !important; border-radius: 10px; }
-  table.results { min-width: 880px; }
-  .cc-body { grid-template-columns: minmax(0,1fr) !important; }
-  .sh-layout { grid-template-columns: minmax(0,1fr) !important; }
-  .sh-kpis, .ag-kpis { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
-  .shaft-scope { padding: 0 !important; }
-  .shaft-scope .header { margin: 0 0 14px !important; padding: 17px !important; border-radius: 12px; }
-  .shaft-scope .header h1 { font-size: 20px !important; }
-  .shaft-scope .card { padding: 14px !important; }
-  .shaft-scope .modebar { display: flex !important; flex-direction: row !important; width: 100%; }
-  .shaft-scope .modebar button { min-width: 0 !important; flex: 1 1 0 !important; padding: 10px 8px !important; font-size: 12px !important; }
-  .modal-bg, .history-detail-modal { padding: 8px !important; }
-  .modal, .history-detail { width: 100% !important; max-height: calc(100dvh - 16px) !important; }
-  .modal-body, .hd-body { overflow-x: auto; }
-  .hd-meta { grid-template-columns: minmax(0,1fr) !important; }
-  .history-toolbar .btn { width: auto; }
-  .history-item .hi-top { gap: 7px; }
-  .report-page { max-width: 100%; overflow-wrap: anywhere; }
-}
-@media (max-width: 420px) {
-  .wrap { padding-left: 9px !important; padding-right: 9px !important; }
-  .brandmark .sub { max-width: 230px; }
-  .header-actions { gap: 5px; }
-  .header-actions .hbtn, .header-actions .theme-toggle { padding: 7px 9px; font-size: 11px; }
-  .panel-head h2 { font-size: 13px; }
-  .panel-body { padding: 11px !important; }
-  .sh-kpis, .ag-kpis { gap: 7px !important; }
-  .sh-kpi { padding: 10px !important; }
-  .sh-kpi .v, .ag-kpi .v { font-size: 18px !important; }
-}
-@media (min-width: 761px) and (max-width: 1100px) {
-  .wrap { max-width: 100%; padding-left: 18px; padding-right: 18px; }
-  .form-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .sh-layout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
-}
-@media (display-mode: standalone) {
-  header.top { padding-top: calc(12px + var(--gs-safe-top)); }
-  body { padding-bottom: var(--gs-safe-bottom); }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-}
+/* ===== v1.2.4 ===== */
+/* capacity box with KL suffix */
+.gs-capw{position:relative;display:flex;align-items:center;}
+.gs-capw input{width:100%;padding-right:40px!important;}
+.gs-capw span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:700;color:var(--field-label-color);pointer-events:none;}
+.gq-2{display:grid;grid-template-columns:150px 1fr;gap:12px;}
+.gq-u{font-weight:600;color:var(--field-label-color);font-size:11px;margin-left:4px;}
+.panel .form-grid:has(#equipCap){grid-template-columns:repeat(auto-fit,minmax(170px,1fr));}
+.panel .form-grid:has(#equipCap) .gs-cap{max-width:190px;}
 
+/* vessel volume */
+.ag-vol:empty{display:none;}
+.ag-vol{border:1px solid color-mix(in srgb,#0ea5e9 30%,var(--line));background:color-mix(in srgb,#e0f2fe 50%,transparent);border-radius:10px;padding:10px 12px 9px;}
+:root[data-theme="dark"] .ag-vol{background:color-mix(in srgb,#0c4a6e 28%,transparent);}
+.agv-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+.agv-row>div{min-width:0;}
+.agv-row small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--field-label-color);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.agv-row b{display:block;font-size:15px;font-family:var(--mono);color:var(--ink);white-space:nowrap;margin-top:2px;}
+.agv-row b u{text-decoration:none;font-size:11px;font-weight:600;color:var(--field-label-color);margin-left:3px;font-family:inherit;}
+.agv-row b.bad,.agv-w{color:var(--red);}
+.agv-bar{height:5px;border-radius:99px;background:color-mix(in srgb,#0ea5e9 14%,var(--line));margin:8px 0 6px;overflow:hidden;}
+.agv-bar i{display:block;height:100%;background:linear-gradient(90deg,#7dd3fc,#0ea5e9);border-radius:99px;}
+.agv-bar.over i{background:linear-gradient(90deg,#fca5a5,#dc2626);}
+.agv-n{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--field-label-color);}
+.agv-w{font-size:11.5px;font-weight:600;margin-top:5px;}
+.ag-volh:empty{display:none;}
+.ag-volh{margin-top:6px;}
+.vchip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#0369a1;background:color-mix(in srgb,#e0f2fe 80%,transparent);border:1px solid color-mix(in srgb,#0ea5e9 35%,transparent);border-radius:99px;padding:2px 9px;font-family:var(--mono);}
+.vchip.bad{color:var(--red);background:color-mix(in srgb,var(--red) 8%,transparent);border-color:color-mix(in srgb,var(--red) 35%,transparent);}
+:root[data-theme="dark"] .vchip:not(.bad){color:#7dd3fc;background:color-mix(in srgb,#0c4a6e 45%,transparent);}
+.ag-volsw{margin-top:6px;}
+.ag-volsw.dis{opacity:.45;pointer-events:none;}
+#agitRoot label .gs-capw{margin-top:0;}
+
+/* baffle suggestions */
+.ag-sug{display:block;font-size:11px;margin-top:4px;white-space:nowrap;color:var(--field-label-color);font-weight:500;text-transform:none;letter-spacing:0;}
+.ag-sug i{font-style:normal;color:var(--green);font-weight:800;}
+.ag-sug.off span{color:#b45309;}
+.ag-sugb{border:1px solid color-mix(in srgb,var(--amber) 50%,var(--line));background:var(--amber-bg);color:var(--ink);font:inherit;font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 6px;cursor:pointer;}
+.ag-sugb:hover{filter:brightness(.96);}
+
+/* close button */
+.gk-nav .gk-close{color:#fca5a5!important;}
+.gk-nav .gk-close:hover{background:#7f1d1d!important;color:#fff!important;}
+html[data-applayout="process"] #btnCloseCalc{display:none!important;}
+
+/* ===== v1.2.5 ===== */
+/* liquid height: no manual entry — keep only the formula note */
+.gs-switch:has(#ag_HliqMan){pointer-events:none;cursor:default;margin-top:4px;}
+.gs-switch:has(#ag_HliqMan) input,.gs-switch:has(#ag_HliqMan) .trk{display:none!important;}
+.gs-switch:has(#ag_HliqMan) .txt{font-size:0!important;}
+.gs-switch:has(#ag_HliqMan) .txt small{font-size:11px!important;display:block;line-height:1.35;color:var(--field-label-color);}
+/* auto fill */
+.ag-auto{border-color:color-mix(in srgb,var(--amber) 55%,var(--line))!important;}
+.gq.af{width:min(640px,100%);max-height:88vh;display:flex;flex-direction:column;}
+.af-tw{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:4px 0 12px;min-height:0;}
+.af-t{width:100%;border-collapse:collapse;font-size:13px;}
+.af-t th{position:sticky;top:0;background:var(--paper-2);text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--field-label-color);padding:7px 10px;border-bottom:1px solid var(--line);}
+.af-t td{padding:6px 10px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);}
+.af-t td:first-child{width:28px;}
+.af-g td{background:color-mix(in srgb,var(--amber) 8%,transparent);font-weight:800;font-size:12px;letter-spacing:.02em;}
+.af-cur{color:var(--field-label-color);font-family:var(--mono);}
+.af-new b{font-family:var(--mono);color:var(--ink);}
+.af-new small{color:var(--field-label-color);font-size:11px;}
+.af-same td{color:var(--field-label-color);}
+.af-same .af-new i{font-style:normal;color:var(--green);font-weight:700;font-size:12px;}
+.af-ch .af-cur{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--red) 60%,transparent);}
+
+/* ===================== Phone layout (html.gs-phone) ===================== */
+.mb-only,.mb-tabs,.mb-sheet-bg{display:none;}
+html.gs-phone{-webkit-text-size-adjust:100%;}
+html.gs-phone body{padding-bottom:calc(66px + env(safe-area-inset-bottom));overflow-x:hidden;}
+html.gs-phone .mb-only{display:inline-flex;}
+/* app bar */
+html.gs-phone .gk-head{padding:8px 10px;gap:8px;box-shadow:0 1px 0 rgba(0,0,0,.2);}
+html.gs-phone .gk-brand,html.gs-phone .gk-nav,html.gs-phone .gk-act .gk-btn{display:none!important;}
+html.gs-phone .gk-act{border-left:0;padding-left:0;gap:6px;margin-left:auto;}
+html.gs-phone .mb-ib{width:36px;height:36px;border-radius:10px;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:0;color:#fff;flex:none;cursor:pointer;}
+html.gs-phone .mb-title{flex:1;min-width:0;flex-direction:column;cursor:pointer;line-height:1.2;}
+html.gs-phone .mb-title b{color:#fff;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+html.gs-phone .mb-title small{color:#9aa5b1;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+html.gs-phone .gk-state{font-size:0!important;padding:0!important;width:12px;height:12px;border:0!important;background:transparent!important;justify-content:center;}
+html.gs-phone .gk-state::before{width:9px!important;height:9px!important;}
+html.gs-phone .gk-sv{padding:8px 11px;font-size:13.5px!important;}
+html.gs-phone .gk-sv svg{display:none;}
+html.gs-phone .gk-sm{padding:8px 8px;}
+html.gs-phone .gk-menu{position:fixed;left:8px;right:8px;top:auto;bottom:calc(70px + env(safe-area-inset-bottom));width:auto;border-radius:16px;}
+/* step chips (title block) */
+html.gs-phone .gk-tbw{padding:8px 10px!important;max-width:none!important;}
+html.gs-phone .gk-tb{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px;border:0!important;background:transparent!important;}
+html.gs-phone .gk-tb .gk-c:not(.gk-st){display:none!important;}
+html.gs-phone .gk-st{border:1px solid var(--line)!important;border-radius:10px;background:var(--paper-2);padding:6px 8px!important;}
+html.gs-phone .gk-st small{font-size:9.5px!important;letter-spacing:.04em!important;white-space:nowrap;overflow:hidden;}
+html.gs-phone .gk-st b{font-size:13px!important;}
+html.gs-phone .gk-st>div{font-size:10.5px!important;}
+html.gs-phone .gk-st.on{border-color:var(--amber)!important;}
+/* bottom tabs */
+html.gs-phone .mb-tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:49;background:var(--paper-2);border-top:1px solid var(--line);padding:5px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.06);}
+html.gs-phone .mb-tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:0;color:var(--field-label-color);font:inherit;font-size:10.5px;font-weight:600;padding:4px 0;cursor:pointer;}
+html.gs-phone .mb-tabs button.on{color:var(--blue,#1570ef);}
+html.gs-phone .mb-tabs button.on svg{stroke-width:2.3;}
+/* more sheet */
+html.gs-phone .mb-sheet-bg{display:block;position:fixed;inset:0;z-index:60;background:rgba(16,24,40,0);pointer-events:none;transition:background .2s;}
+html.gs-phone .mb-sheet-bg.show{background:rgba(16,24,40,.45);pointer-events:auto;}
+.mb-sheet{position:absolute;left:0;right:0;bottom:0;background:var(--paper-2);color:var(--ink);border-radius:20px 20px 0 0;padding:8px 14px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .22s ease;}
+.mb-sheet-bg.show .mb-sheet{transform:none;}
+.mb-grab{display:block;width:40px;height:5px;border-radius:9px;background:var(--line);margin:2px auto 8px;}
+.mb-sheet button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:11px 4px;font:inherit;color:inherit;font-size:18px;cursor:pointer;}
+.mb-sheet button:last-child{border-bottom:0;}
+.mb-sheet button span{display:flex;flex-direction:column;}
+.mb-sheet button b{font-size:15px;}
+.mb-sheet button small{font-size:12px;color:var(--field-label-color);}
+.mb-sheet .mb-red b{color:var(--red);}
+
+/* page */
+html.gs-phone .tab-content>.wrap,html.gs-phone .wrap{padding-left:10px!important;padding-right:10px!important;max-width:none!important;}
+html.gs-phone .tab-content>.wrap{padding-top:4px!important;}
+html.gs-phone h1,html.gs-phone .page-title{font-size:22px!important;}
+html.gs-phone .panel,html.gs-phone section.card{border-radius:14px!important;}
+html.gs-phone .panel-head{padding:11px 12px!important;flex-wrap:wrap;gap:8px;}
+html.gs-phone .panel-body,html.gs-phone .panel>.body{padding:12px!important;}
+html.gs-phone .form-grid,html.gs-phone .grid-2,html.gs-phone .grid-3,html.gs-phone .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;}
+html.gs-phone .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}
+html.gs-phone input,html.gs-phone select,html.gs-phone textarea{font-size:16px!important;}  /* no zoom on focus (iOS) */
+html.gs-phone img,html.gs-phone svg{max-width:100%;}
+html.gs-phone .btn{white-space:nowrap;}
+
+/* gearbox results as cards */
+html.gs-phone #resultsTable,html.gs-phone #resultsTable tbody{display:block;width:100%;}
+html.gs-phone #resultsTable tr:first-child:has(th){display:none;}
+html.gs-phone #resultsTable tr[data-idx]{display:grid;grid-template-columns:30px repeat(3,minmax(0,1fr));column-gap:8px;row-gap:2px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 8px;background:var(--paper-2);cursor:pointer;}
+html.gs-phone #resultsTable tr[data-idx]:has(.rowchk:checked){border:2px solid var(--blue,#1570ef);background:color-mix(in srgb,var(--blue,#1570ef) 6%,var(--paper-2));}
+html.gs-phone #resultsTable td{border:0!important;padding:0!important;background:transparent!important;font-size:12.5px;color:var(--field-label-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+html.gs-phone #resultsTable td:nth-child(1){grid-row:1/4;grid-column:1;}
+html.gs-phone #resultsTable td:nth-child(1) input{width:22px;height:22px;}
+html.gs-phone #resultsTable td:nth-child(2){grid-row:1;grid-column:2/4;font-size:16px;font-weight:800;color:var(--ink);}
+html.gs-phone #resultsTable td:nth-child(8){grid-row:1;grid-column:4;text-align:right;font-weight:800;color:var(--ink);}
+html.gs-phone #resultsTable td:nth-child(8) .sf-bar{display:none;}
+html.gs-phone #resultsTable td:nth-child(8)::before{content:"SF ";font-weight:600;color:var(--field-label-color);}
+html.gs-phone #resultsTable td:nth-child(3){grid-row:2;grid-column:2;}
+html.gs-phone #resultsTable td:nth-child(3)::before{content:"i ";}
+html.gs-phone #resultsTable td:nth-child(4){grid-row:2;grid-column:3;color:var(--ink);font-weight:600;}
+html.gs-phone #resultsTable td:nth-child(4)::before{content:"n₂ ";color:var(--field-label-color);font-weight:400;}
+html.gs-phone #resultsTable td:nth-child(5){grid-row:2;grid-column:4;text-align:right;}
+html.gs-phone #resultsTable td:nth-child(5)::before{content:"T₂ ";}
+html.gs-phone #resultsTable td:nth-child(6){grid-row:3;grid-column:2;}
+html.gs-phone #resultsTable td:nth-child(6)::before{content:"Mn₂ ";}
+html.gs-phone #resultsTable td:nth-child(7){grid-row:3;grid-column:3;}
+html.gs-phone #resultsTable td:nth-child(7)::before{content:"Pn₁ ";}
+html.gs-phone #resultsTable td:nth-child(9){display:none;}
+html.gs-phone #resultsTable td:nth-child(10){grid-row:3;grid-column:4;text-align:right;}
+
+/* impeller stages as cards */
+html.gs-phone #agitRoot .px-stw{overflow:visible!important;}
+html.gs-phone #agitRoot table.px-st,html.gs-phone #agitRoot table.px-st tbody,html.gs-phone #agitRoot table.px-st tfoot{display:block!important;width:100%!important;}
+html.gs-phone #agitRoot table.px-st colgroup,html.gs-phone #agitRoot table.px-st thead{display:none!important;}
+html.gs-phone #agitRoot table.px-st tr[data-stg]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:var(--paper-2);}
+html.gs-phone #agitRoot table.px-st td{border:0!important;padding:0!important;min-width:0;width:auto!important;}
+html.gs-phone #agitRoot table.px-st .c-no{display:none;}
+html.gs-phone #agitRoot table.px-st .c-type{grid-column:1/3;}
+html.gs-phone #agitRoot table.px-st .c-act{grid-column:3;text-align:right;align-self:start;}
+html.gs-phone #agitRoot table.px-st td input,html.gs-phone #agitRoot table.px-st td select{width:100%!important;min-width:0!important;}
+html.gs-phone #agitRoot table.px-st td[class^="c-"]::before,html.gs-phone #agitRoot table.px-st td[class*=" c-"]::before{display:block;font-size:10.5px;font-weight:700;color:var(--field-label-color);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px;white-space:nowrap;}
+html.gs-phone #agitRoot table.px-st tr[data-stg] .c-sweep::before{content:"Sweep Ø mm";}
+html.gs-phone #agitRoot table.px-st tr[data-stg] .c-elev::before{content:"Elevation mm";}
+html.gs-phone #agitRoot table.px-st tr[data-stg] .c-blades::before{content:"Blades";}
+html.gs-phone #agitRoot table.px-st tr[data-stg] .c-angle::before{content:"Angle °";}
+html.gs-phone #agitRoot table.px-st tr[data-stg] .c-width::before{content:"Width mm";}
+html.gs-phone #agitRoot table.px-st tr[data-stg] .c-anchorH::before{content:"Anchor H mm";}
+html.gs-phone #agitRoot table.px-st tr[data-stg] .c-factor::before{content:"Factor";}
+html.gs-phone #agitRoot table.px-st tr[data-stg] .c-npre::before{content:"Np · Re";}
+html.gs-phone #agitRoot table.px-st tr[data-stg] .c-regime::before{content:"Regime";}
+html.gs-phone #agitRoot table.px-st tr[data-stg] .c-torque::before{content:"Torque N·m";}
+html.gs-phone #agitRoot table.px-st tr[data-stg] .c-tip::before{content:"Tip m/s";}
+html.gs-phone #agitRoot table.px-st tr[data-stg] .c-power::before{content:"Power kW";}
+html.gs-phone #agitRoot table.px-st tr[data-stg] .c-power{font-size:17px;}
+html.gs-phone #agitRoot table.px-st .ag-hint{display:block;white-space:normal;font-size:10.5px;}
+html.gs-phone #agitRoot table.px-st tfoot tr{display:flex;justify-content:space-between;align-items:center;border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--blue,#1570ef) 7%,var(--paper-2));}
+html.gs-phone #agitRoot table.px-st tfoot td:not(.c-type):not(.c-power){display:none;}
+/* agitator page */
+html.gs-phone #agitRoot .ag-side.card{grid-template-columns:1fr!important;gap:0!important;padding:4px 12px!important;}
+html.gs-phone #agitRoot .ag-side.card>section.ag-in{border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:12px 0!important;}
+html.gs-phone #agitRoot .ag-side.card>section.ag-in:last-child{border-bottom:0!important;}
+html.gs-phone #agitRoot .ag-side .fields{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+html.gs-phone #agitRoot .ag-side .fields>*{min-width:0;}
+html.gs-phone #agitRoot .ag-vol,html.gs-phone #agitRoot .ag-span{grid-column:1/-1!important;}
+html.gs-phone #agitRoot .unit{white-space:normal;}
+html.gs-phone #agitRoot .ag-top{flex-wrap:wrap;gap:8px;}
+html.gs-phone #agitRoot .ag-actions{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:8px!important;width:100%;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+html.gs-phone #agitRoot .ag-actions>*{flex:none!important;width:auto!important;padding:8px 12px!important;font-size:13px!important;}
+html.gs-phone #ag_kpis .px-flow{grid-template-columns:repeat(2,minmax(0,1fr))!important;display:grid!important;}
+html.gs-phone #ag_kpis .px-flow>div{padding:10px 12px!important;border-right:0!important;}
+html.gs-phone #ag_kpis .px-flow>div::before,html.gs-phone #ag_kpis .px-flow>div::after{display:none!important;}
+html.gs-phone #ag_kpis .px-flow .v{font-size:20px!important;}
+html.gs-phone #ag_kpis .px-flow .go{grid-column:1/-1;}
+html.gs-phone #agitRoot .ag-sec-h{flex-wrap:wrap;gap:8px;}
+html.gs-phone #agitRoot .ag-sec-h>div:first-child{flex:1 1 100%;}
+html.gs-phone #agitRoot .ag-sec-h b{font-size:17px;}
+html.gs-phone #agitRoot .ag-banner,html.gs-phone #ag_banner{font-size:12.5px;padding:8px 12px!important;border-radius:12px!important;}
+html.gs-phone .page-head,html.gs-phone .ag-head{flex-wrap:wrap;}
+html.gs-phone .tbl-wrap,html.gs-phone .ag-results,html.gs-phone #ag_results{overflow-x:auto;max-width:100%;}
+/* history */
+html.gs-phone .hist-bar{flex-wrap:wrap!important;gap:8px!important;}
+html.gs-phone #tab-history .hist-tbl{display:block;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;}
+html.gs-phone #tab-history .btn{padding:8px 11px;font-size:13px;}
+html.gs-phone #tab-history select{max-width:100%;}
+/* stage card placement */
+html.gs-phone #agitRoot table.px-st tr[data-stg] .c-type{grid-row:1;grid-column:1/3;}
+html.gs-phone #agitRoot table.px-st tr[data-stg] .c-act{grid-row:1;grid-column:3;display:flex;justify-content:flex-end;align-items:center;gap:10px;}
+html.gs-phone #agitRoot table.px-st tr[data-stg] td{text-align:left!important;}
+html.gs-phone #agitRoot table.px-st tr[data-stg] td input{text-align:left!important;}
+html.gs-phone #agitRoot .ag-sec-h>*:not(:first-child){flex:0 0 auto;}
+html.gs-phone #agitRoot .ag-sec-h .btn,html.gs-phone #ag_stageAdd{width:auto!important;padding:8px 14px!important;font-size:13.5px!important;}
+html.gs-phone .ag-h1{font-size:22px!important;}
+html.gs-phone .ag-title{margin-bottom:6px!important;}
+/* gearbox page: compact series chips + motor box */
+html.gs-phone .type-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;}
+html.gs-phone .type-card{padding:9px 10px!important;border-radius:12px!important;}
+html.gs-phone .type-card .t-name{font-size:13px!important;line-height:1.25;}
+html.gs-phone .type-card .t-make,html.gs-phone .type-card [class*="status"],html.gs-phone .type-card .pill{font-size:10.5px!important;}
+html.gs-phone .type-card label>div>div:not(.t-name){font-size:11px!important;}
+html.gs-phone .readout{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:10px 12px!important;}
+html.gs-phone .readout .ro-item .v,html.gs-phone .readout .ro-item>div:last-child{font-size:16px!important;line-height:1.25;word-break:break-word;}
+html.gs-phone .readout .ro-item .k{font-size:10px!important;}
+html.gs-phone .panel-head h2{font-size:13.5px!important;}
+html.gs-phone .seg,html.gs-phone .segmented{flex-wrap:wrap;}
+/* shaft */
+html.gs-phone .modebar{display:flex!important;width:100%;}
+html.gs-phone .modebar button{flex:1;padding:9px 0!important;}
+html.gs-phone .shaft-scope .metric .value,html.gs-phone .sh-kpi .value{font-size:20px!important;}
+/* home on phone */
+html.gs-phone .gs-home{padding-bottom:80px!important;}
+html.gs-phone .gs-home .hh{padding:18px 14px 90px!important;}
+html.gs-phone .gs-home .hh-top,html.gs-phone .gs-home .hh-cards,html.gs-phone .gs-home .hh-bar,html.gs-phone .gs-home .hh-list{width:100%!important;max-width:none!important;}
+html.gs-phone .gs-home .hh-top h1{font-size:24px!important;}
+html.gs-phone .gs-home .hh-hero{min-height:0!important;padding:16px!important;border-radius:18px!important;}
+html.gs-phone .gs-home .hh-hero b{font-size:21px!important;}
+html.gs-phone .gs-home .hh-hero kbd{display:none;}
+html.gs-phone .gs-home .hh-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;}
+html.gs-phone .gs-home .hh-card{min-height:0!important;height:auto!important;aspect-ratio:auto!important;padding:10px 11px!important;border-radius:14px!important;}
+html.gs-phone .gs-home .hh-card *{font-size:11px;}
+html.gs-phone .gs-home .hh-card b,html.gs-phone .gs-home .hh-card strong,html.gs-phone .gs-home .hh-card .n{font-size:24px!important;line-height:1.1;}
+html.gs-phone .gs-home .hh-card svg{display:none;}
+html.gs-phone .gs-home .hh-bar{grid-template-columns:repeat(4,minmax(0,1fr))!important;display:grid!important;padding:10px!important;gap:6px!important;}
+html.gs-phone .gs-home .hq{width:auto!important;min-width:0!important;}
+html.gs-phone .gs-home .hq i{width:44px!important;height:44px!important;}
+html.gs-phone .gs-home .hq span{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.mb-sheet button>i{width:26px;text-align:center;flex:none;font-style:normal;}
+html.gs-phone #resultsTable{min-width:0!important;width:100%!important;table-layout:auto!important;}
+html.gs-phone #resultsPanel .tbl-wrap{overflow:visible!important;}
+html.gs-phone .gk-kb{display:none;}
+html.gs-phone #resultsPanel .tbl-wrap{border:0!important;box-shadow:none!important;background:transparent!important;}
+html.gs-phone #resultsTable tr[data-idx]{width:100%;}
 </style>
 <script>try{(function(){var D={surface:"solid",skin:"ios",layout:"wide",density:"cozy",font:"default",fsize:"m",corners:"default",nav:"top",tstyle:"grid",motion:"on",bg:"gradient",start:"home",gwall:"aurora",gstr:"medium",cards:"soft",tabs:"line",stagelay:"cards",kpi:"color"},u={};try{u=JSON.parse(localStorage.getItem("gearselect-ui")||"{}")}catch(e){}try{var a=JSON.parse(localStorage.getItem("gearselect-admin-cfg")||"null");if(a&&a.config&&a.config.locks&&a.config.locks.appearance&&a.config.push&&a.config.push.ui&&sessionStorage.getItem("gs-admin-ok")!=="1")u=a.config.push.ui;}catch(e){}var r=document.documentElement;for(var k in D)r.dataset[k]=u[k]||D[k];r.dataset.surface=(u.surface==="ios"?"ios":"solid");})();}catch(e){}</script>
 <script>var GS_IMP_ABBR = {ANCHOR:'ANC.', MIG:'MIG', KICKER:'PK', PBT:'PBT', HE:'HE', BK:'BK', PROP:'PROP.', PADDLE:'PADDLE', RUSHTON:'RUSHTON', PFAUDLER:'PFAUDLER', RIBBON:'RIBBON', DISPA:'DISP.', DISPB:'DISP.', CONCAVE:'CONCAVE', CUSTOM:'CUSTOM'};
@@ -2171,7 +2307,7 @@ function histImpeller(r){
       <div class="brand-text"><h1>GearSelect</h1><div class="sub">Gearbox selection &amp; shaft calculation</div></div>
     </div>
     <div class="header-actions">
-      <span class="ver-chip" id="verChip" title="Installed version">v1.2.3</span>
+      <span class="ver-chip" id="verChip" title="Installed version">v1.3.0</span>
       <button class="hbtn" id="btnCheckUpdate" type="button" title="Check the shared update folder for a newer version"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span id="updLabel">Check for updates</span><i class="upd-dot" id="updDot"></i></button>
       <button class="hbtn" id="btnHome" type="button" data-home="home" title="Start menu"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Home</button>
       <button class="hbtn" id="btnSettings" type="button" title="Shared folder &amp; update settings"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
@@ -2201,7 +2337,7 @@ function histImpeller(r){
   <div class="panel-body">
     <div class="form-grid">
       <div class="field"><label>Client Name</label><input type="text" id="clientName" placeholder="e.g. ABC Industries"></div>
-      <div class="field"><label>Equipment Description</label><input type="text" id="equipDesc" placeholder="e.g. Conveyor Drive, Mixer Gearbox"></div>
+      <div class="field gs-cap"><label>Equipment Capacity <span class="unit">KL</span></label><div class="gs-capw"><input type="number" id="equipCap" step="any" min="0" placeholder="e.g. 5"><span>KL</span></div></div><div class="field"><label>Description <span class="unit">type · MOC / tag no.</span></label><input type="text" id="equipType" placeholder="e.g. GLR REACTOR · SS316 · R-101"><input type="hidden" id="equipDesc"></div>
       <div class="field">
         <label>Gearbox selected by</label>
         <select id="selectedBy">
@@ -2289,7 +2425,7 @@ function histImpeller(r){
     <div class="form-grid">
       <div class="field"><label>Required Output RPM</label><input type="number" id="reqRpm" value="55" step="0.1"><div class="unit">n₂ target</div></div>
       <div class="field"><label>RPM Margin (±)</label><input type="number" id="rpmMargin" value="10" step="0.5"><div class="unit">acceptable n₂ window</div></div>
-      <div class="field"><label>Minimum Service Factor</label><input type="number" id="minSf" value="1.0" step="0.1"><div class="unit">SF ≥ this value required</div></div>
+      <div class="field"><label>Minimum Service Factor</label><input type="number" id="minSf" value="1.5" step="0.1"><div class="unit">SF ≥ this value required</div></div>
       <div class="field">
         <label>Maximum Service Factor
           <label style="display:inline-flex;align-items:center;gap:4px;font-weight:400;text-transform:none;letter-spacing:0;margin-left:8px;font-size:11px;">
@@ -2361,7 +2497,7 @@ function histImpeller(r){
       <label>Power <span class="unit">HP</span><input id="sh_hp" type="number" step="any" value="50"></label>
       <label>RPM <span class="unit">shaft RPM</span><input id="sh_rpm" type="number" step="any" value="51.5734265734"></label>
       <label>Inner Vessel Diameter <span class="unit">mm</span><input id="sh_vesselDia" type="number" step="any" value="2400"></label>
-      <label>Shell Height / Length <span class="unit">mm</span><input id="sh_vesselLength" type="number" step="any" value="2400"></label>
+      <label title="Straight shell, tangent line to tangent line">Shell Length (TL-TL) <span class="unit">mm</span><input id="sh_vesselLength" type="number" step="any" value="2400"></label>
       <label>Dished End Type <span class="unit">for length calculation / record</span>
         <select id="sh_dish"><option>Flat</option><option>2:1 Elliptical</option><option value="10% Torispherical">10% Torispherical</option><option>Hemispherical</option></select>
       </label>
@@ -2370,7 +2506,7 @@ function histImpeller(r){
         <input id="sh_sweep" type="number" step="any" value="1850">
         <label class="gs-switch" title="When on, the largest impeller sweep from the Agitator Power tab is used for the deflection calculation"><input type="checkbox" id="sh_sweepSync" checked><span class="trk"></span><span class="txt">Sync with Agitator Power <small id="sh_sweepSyncNote">largest stage sweep</small></span></label>
         <input type="hidden" id="sh_stagesJson" value=""></div>
-      <label>Design Shaft Diameter <span class="unit">mm OD</span><input id="sh_shaftOD" type="number" step="any" value="150"></label>
+      <label>Design Shaft Diameter <span class="unit">mm OD</span><input id="sh_shaftOD" type="number" step="any" value="80"></label>
       <label>Shaft Type
         <select id="sh_shaftType" onchange="shOnShaftTypeChange()">
           <option value="solid">Solid</option><option value="hollow">Hollow</option>
@@ -2378,7 +2514,7 @@ function histImpeller(r){
       </label>
       <label id="sh_shaftIDWrap">Hollow Shaft ID <span class="unit">mm</span><input id="sh_shaftID" type="number" step="any" value="60"></label>
       <label id="sh_reactorBushWrap">Bottom Bush
-        <select id="sh_bush"><option value="yes">YES</option><option value="no">NO</option></select>
+        <select id="sh_bush"><option value="yes">YES</option><option value="no" selected>NO</option></select>
       </label>
       <label>MOC <select id="sh_moc" onchange="shSaveSelectedMoc()"></select></label>
 
@@ -2549,23 +2685,25 @@ function histImpeller(r){
           <div class="sh-sweepfield ag-half"><label for="ag_rpm">Agitator Speed <span class="unit">rpm</span></label><input id="ag_rpm" type="number" step="any" value="60">
             <label class="gs-switch"><input type="checkbox" id="ag_rpmSync" checked><span class="trk"></span><span class="txt">Sync with gearbox <small id="ag_rpmNote"></small></span></label></div>
           <div class="sh-sweepfield ag-half"><label for="ag_Hliq">Max. Liquid Height <span class="unit">mm</span></label><input id="ag_Hliq" type="number" step="any" readonly>
-            <label class="gs-switch"><input type="checkbox" id="ag_HliqMan"><span class="trk"></span><span class="txt">Enter manually <small id="ag_HliqNote"></small></span></label></div>
+            <label class="gs-switch"><input type="checkbox" id="ag_HliqMan"><span class="trk"></span><span class="txt">Enter manually <small id="ag_HliqNote"></small></span></label><div class="ag-volh" id="ag_volH"></div><label class="gs-switch ag-volsw"><input type="checkbox" id="ag_HliqVol"><span class="trk"></span><span class="txt">Use volume height</span></label></div>
         </div>
       </section>
       <section class="card ag-in"><div class="ag-in-h"><span class="ag-ic">⛁</span>Vessel</div>
         <div class="fields">
           <label>Vessel ID <span class="unit">mm</span><input id="ag_D" type="number" step="any" value="2400"></label>
-          <label>Shell Length <span class="unit">mm</span><input id="ag_L" type="number" step="any" value="2400"></label>
-          <label class="ag-span">Dished End <span class="unit">top &amp; bottom — sets the liquid height</span><select id="ag_dish"><option>Flat</option><option>2:1 Elliptical</option><option value="10% Torispherical">10% Torispherical</option><option>Hemispherical</option></select></label>
+          <label title="Straight shell, tangent line to tangent line">Shell Length (TL-TL) <span class="unit">mm</span><input id="ag_L" type="number" step="any" value="2400"></label>
+          <label>Dished End <span class="unit">top &amp; bottom</span><select id="ag_dish"><option>Flat</option><option>2:1 Elliptical</option><option value="10% Torispherical">10% Torispherical</option><option>Hemispherical</option></select></label>
+          <label>Filled Volume <span class="unit" id="ag_VfillNote">KL</span><div class="gs-capw"><input id="ag_Vfill" type="number" step="any" min="0" placeholder="e.g. 5"><span>KL</span></div></label>
+          <div class="ag-span ag-vol" id="ag_volBox"></div>
         </div>
       </section>
       <section class="card ag-in"><div class="ag-in-h"><span class="ag-ic">▥</span>Baffles</div>
         <div class="fields">
           <label>Condition <span class="unit">Baffled = actual</span><select id="ag_baffle"><option>Fully baffled</option><option selected>Baffled</option><option>Unbaffled</option></select></label>
           <label>No. of Baffles <span class="unit">0 = none</span><select id="ag_nB"><option>0</option><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
-          <label>Width <span class="unit">mm — ID / 12</span><input id="ag_Bw" type="number" step="any"></label>
-          <label>Length <span class="unit">mm — shell length</span><input id="ag_hB" type="number" step="any"></label>
-          <label>Wall Gap <span class="unit">mm — anchor only</span><input id="ag_gB" type="number" step="any" value="50"></label>
+          <label>Width <span class="unit">mm</span><input id="ag_Bw" type="number" step="any"><small class="ag-sug" data-sug="Bw"></small></label>
+          <label>Length <span class="unit">mm</span><input id="ag_hB" type="number" step="any"><small class="ag-sug" data-sug="hB"></small></label>
+          <label>Wall Gap <span class="unit">mm · anchor only</span><input id="ag_gB" type="number" step="any" value="25"><small class="ag-sug" data-sug="gB"></small></label>
         </div>
       </section>
       <section class="card ag-in"><div class="ag-in-h"><span class="ag-ic">⚡</span>Drive</div>
@@ -2665,7 +2803,7 @@ function histImpeller(r){
     <div class="upd-body">
       <p class="muted" style="margin:0 0 14px;font-size:13px;">Enter the enquiry details — then choose gearbox type, motor and output RPM as usual.</p>
       <div class="hn-f"><label for="hnClient">Client Name</label><input id="hnClient" type="text" placeholder="e.g. ABC Industries" autocomplete="off"></div>
-      <div class="hn-f"><label for="hnEquip">Equipment Name <span class="muted">— include the capacity, e.g. “6KL REACTOR”</span></label><input id="hnEquip" type="text" placeholder="e.g. 6KL GLR REACTOR" autocomplete="off"></div>
+      <div class="hn-f hn-cap"><label for="hnCap">Equipment Capacity <span class="muted">— number only</span></label><div class="gs-capw"><input id="hnCap" type="number" step="any" min="0" placeholder="e.g. 6" autocomplete="off"><span>KL</span></div></div><div class="hn-f"><label for="hnEquip">Description <span class="muted">— equipment type &amp; MOC or tag no.</span></label><input id="hnEquip" type="text" placeholder="e.g. GLR REACTOR · SS316 · R-101" autocomplete="off"></div>
       <div class="hn-f"><label for="hnBy">Gearbox Selected By</label><input id="hnBy" type="text" list="hnByList" placeholder="Your name" autocomplete="off"><datalist id="hnByList"></datalist></div>
       <div class="hn-f"><label>What do you want to calculate? <span class="muted">— only the ticked parts are shown</span></label><div class="sc-grid"><label class="sc-opt"><input type="checkbox" id="hnS_gb" checked><span class="sc-box"><span class="sc-ic">⚙</span><span class="sc-t">Gearbox Selection</span><span class="sc-d">Motor, output RPM, service factor & gearbox from catalogues</span><span class="sc-tick">✓</span></span></label><label class="sc-opt"><input type="checkbox" id="hnS_shaft" checked><span class="sc-box"><span class="sc-ic">⫼</span><span class="sc-t">Shaft Calculation</span><span class="sc-d">Shaft deflection at seal & strength (reactor / ANFD)</span><span class="sc-tick">✓</span></span></label><label class="sc-opt"><input type="checkbox" id="hnS_agit" checked><span class="sc-box"><span class="sc-ic">✳</span><span class="sc-t">Agitator Power</span><span class="sc-d">Impeller stages, absorbed power & motor size</span><span class="sc-tick">✓</span></span></label></div></div>
       <div class="hn-msg" id="hnMsg"></div>
@@ -4510,7 +4648,7 @@ function buildShaftReport(){
     ['Power', `${val('sh_hp')} HP`],
     ['RPM', `${val('sh_rpm')} shaft RPM`],
     ['Inner Vessel Diameter', `${val('sh_vesselDia')} mm`],
-    ['Shell Height / Length', `${val('sh_vesselLength')} mm`],
+    ['Shell length (TL-TL)', `${val('sh_vesselLength')} mm`],
     ['Dished End Type', val('sh_dish')],
     ['Seal Area Length', `${val('sh_sealLength')} mm`],
     ['Blade Sweep Diameter', `${val('sh_sweep')} mm${(typeof shMode !== 'undefined' && shMode === 'reactor') ? ' (largest stage — used for deflection)' : ''}`],
@@ -7478,7 +7616,7 @@ function shDrawInfo(){
     client: (v('clientName') || '').trim(), equip: (v('equipDesc') || '').trim(),
     stages: (typeof SH_STAGES !== 'undefined' ? SH_STAGES.map(x => ({...x})) : []),
     baf: {cond: v('ag_baffle') || 'Baffled', nB: +(v('ag_nB') || 0), Bw: +v('ag_Bw') || 0, hB: +v('ag_hB') || 0, gB: +v('ag_gB') || 0},
-    Hliq: +v('ag_Hliq') || 0,
+    Hliq: +v('ag_Hliq') || 0, Hfill: (typeof agVolState === 'function' ? (agVolState().H || 0) : 0), Vfill: (typeof agVolState === 'function' ? agVolState() : null),
     gb: c ? {model: c.model.model, i: c.row.i, n2: c.n2actual, make: typeInfo.maker || '', type: typeInfo.name || c.model.series,
              motorHp: c.motorHp, kw: c.P1, n1: c.n1, frame: c.frame, mtype: (state && state.motorType === 'VFD') ? 'VFD' : 'Standard'} : null
   };
@@ -7536,6 +7674,17 @@ function shSketchModel(){
 
   /* ================= VESSEL ================= */
   R(cx - r, yTopTan, 2*r, f.H*s, {fill:'#f1f5f9', stroke:'none', layer:'FILL'});
+  if(!anfd && f.Hfill > 0){
+    const yF = Math.max(yTopApex, yBotApex - f.Hfill * s);
+    const halfAt = yy => { if(yy >= yTopTan && yy <= yBotTan) return r; const below = yy > yBotTan, dmm = (below ? yy - yBotTan : yTopTan - yy) / s, dep = below ? botDepth : topDepth;
+      if(dmm >= dep) return 0; let lo = 0, hi = D / 2; for(let i = 0; i < 40; i++){ const mid = (lo + hi) / 2; if(profile(mid) > dmm) lo = mid; else hi = mid; } return lo * s; };
+    const NN = 96, Lp = [], Rp = [];
+    for(let k = 0; k <= NN; k++){ const yy = yF + (yBotApex - yF) * k / NN, h = halfAt(yy); Lp.push([cx - h, yy]); Rp.push([cx + h, yy]); }
+    P([...Lp, ...Rp.reverse()], {fill:'#bae6fd', stroke:'none', w:0, closed:true, layer:'LIQUID'});
+    const hw = halfAt(yF); L(cx - hw, yF, cx + hw, yF, {stroke:'#0ea5e9', w:1.4, layer:'LIQUID'});
+    const vf = f.Vfill || {};
+    L(cx + r, yF, cx + r + 16, yF, {stroke:'#0ea5e9', w:1, layer:'LIQUID'}); T(cx + r + 18, yF + 4, `FILLED ${vf.V != null ? (+vf.V).toFixed(3).replace(/\.?0+$/, '') : '—'} KL · H ${fx(f.Hfill)} · ${vf.pct != null ? vf.pct.toFixed(1) : '—'} %`, {size:8.5, fill:'#0369a1', bold:true});
+  }
   L(cx - r, yTopTan, cx - r, yBotTan, {stroke:COL.ves, w:wall}); L(cx + r, yTopTan, cx + r, yBotTan, {stroke:COL.ves, w:wall});
   if(topDepth) P(dishPts(yTopTan, true), {stroke:COL.ves, w:wall}); else L(cx - r, yTopTan, cx + r, yTopTan, {stroke:COL.ves, w:wall * 1.6});
   [yTopTan, anfd ? null : yBotTan].forEach(yy => { if(yy == null) return; L(cx - r - 16, yy, cx + r + 16, yy, {stroke:COL.cl, w:0.9, dash:[10,4], layer:'CENTER'}); T(cx + r + 18, yy + 4, anfd ? 'W.L.' : 'R.L.', {size:9, fill:COL.note}); });
@@ -8263,7 +8412,7 @@ function gsRestoreBanner(r, mode, found, total){
 (function(){
   const origSave = saveHistory;
   saveHistory = function(record){
-    try{ record.inputs = gsCollectInputs(); record.shaftInputs = gsCollectShaft(); record.agitInputs = gsCollectAgit(); }catch(e){}
+    try{ record.inputs = gsCollectInputs(); record.scope = {...GS_SCOPE}; if(GS_SCOPE.shaft) record.shaftInputs = gsCollectShaft(); if(GS_SCOPE.agit) record.agitInputs = gsCollectAgit(); }catch(e){}
     if(gsHistEditKey){
       let cur = histFind(gsHistEditKey);
       // working on a new enquiry, but client / equipment changed → that is another enquiry: new entry
@@ -8682,7 +8831,7 @@ function agRefreshAuto(){
   const lh = document.getElementById('ag_Hliq'); if(lh && !document.getElementById('ag_HliqMan').checked){ lh.value = +agLiquidAuto().toFixed(6); lh.readOnly = true; }
   const f = agDishFactor(agV('ag_dish'));
   const nt = document.getElementById('ag_HliqNote');
-  if(nt) nt.textContent = document.getElementById('ag_HliqMan').checked ? 'manual value' : (f ? `= ID × ${f} + vessel length = ${D} × ${f} + ${L}` : '= vessel length (flat bottom)');
+  if(nt) nt.textContent = document.getElementById('ag_HliqMan').checked ? 'manual value' : (f ? `= ID × ${f} + shell length (TL-TL) = ${D} × ${f} + ${L}` : '= shell length TL-TL (flat bottom)');
   const bw = document.getElementById('ag_Bw'); if(bw && bw.dataset.auto !== '0') bw.value = agCeil(D / 12, 5);
   const hb = document.getElementById('ag_hB'); if(hb && hb.dataset.auto !== '0') hb.value = L;
   const mu = document.getElementById('ag_muPas'); if(mu) mu.textContent = `= ${(agN('ag_cp') / 1000).toPrecision(4)} Pa·s`;
@@ -8709,7 +8858,7 @@ document.addEventListener('change', e => {
   const id = e.target && e.target.id; if(!id) return;
   if(id === 'ag_dish' || id === 'sh_dish'){ const o = document.getElementById(id === 'ag_dish' ? 'sh_dish' : 'ag_dish'); if(o) o.value = e.target.value; if(id === 'ag_dish'){ try{ shCalculate(); }catch(x){} } }
   if(id === 'ag_rpmSync') agSyncRpm();
-  if(id === 'ag_HliqMan'){ document.getElementById('ag_Hliq').readOnly = !e.target.checked; }
+  if(id === 'ag_HliqMan'){ e.target.checked = false; document.getElementById('ag_Hliq').readOnly = true; }
   if(id === 'sh_sweepSync'){ const sw = document.getElementById('sh_sweep'); sw.readOnly = e.target.checked; shStagesSave(); shSweepNote(); try{ shCalculate(); }catch(x){} }
   if(e.target.closest && e.target.closest('#agitRoot')){ agRefreshAuto(); agCalcRender(); }
 });
@@ -8819,7 +8968,7 @@ function agBuildReport(){
   const dateStr = new Date().toLocaleDateString('en-GB', {day: '2-digit', month: '2-digit', year: 'numeric'});
   const inp = [
     ['Liquid density', `${agF(c.rho, 1)} kg/m³`], ['Viscosity', `${agV('ag_cp')} cP = ${agF(c.mu, 5)} Pa·s`], ['Agitator speed', `${agF(c.N, 2)} rpm (${document.getElementById('ag_rpmNote').textContent})`],
-    ['Vessel ID', `${agV('ag_D')} mm`], ['Vessel length', `${agV('ag_L')} mm`], ['Dished end', agV('ag_dish')], ['Max. liquid height', `${agV('ag_Hliq')} mm (${document.getElementById('ag_HliqNote').textContent})`],
+    ['Vessel ID', `${agV('ag_D')} mm`], ['Shell length (TL-TL)', `${agV('ag_L')} mm`], ['Dished end', agV('ag_dish')], ...((typeof agVolState === 'function' && agVolState().Vt) ? [['Vessel volume', agVolText()]] : []), ['Max. liquid height', `${agV('ag_Hliq')} mm (${document.getElementById('ag_HliqNote').textContent})`],
     ['Baffle condition', `${c.baffle}${agV('ag_baffle') !== c.baffle ? ' (no. of baffles = 0)' : ''}`], ['Baffles', `${c.nB} nos. × ${agV('ag_Bw')} mm wide, ${agV('ag_hB')} mm long, wall gap ${agV('ag_gB') || 0} mm`],
     ['Drive efficiency', `${agV('ag_eff')} %`], ['Service factor', agV('ag_sf')]];
   const tr = (a, b) => `<tr><td style="width:38%;color:#475569;">${a}</td><td><b>${b}</b></td></tr>`;
@@ -9148,7 +9297,7 @@ function gsHomeRecent(){
 /* ---------- New selection ---------- */
 function gsHomeNew(){
   const m = document.getElementById('homeNewModal');
-  document.getElementById('hnClient').value = ''; document.getElementById('hnEquip').value = '';
+  document.getElementById('hnClient').value = ''; document.getElementById('hnEquip').value = ''; if(document.getElementById('hnCap')) document.getElementById('hnCap').value = '';
   const by = (typeof getSelectedByName === 'function' && getSelectedByName()) || localStorage.getItem('gearselect-lastby') || '';
   document.getElementById('hnBy').value = by;
   const dl = document.getElementById('hnByList');
@@ -9159,8 +9308,10 @@ function gsHomeNew(){
   m.classList.add('show'); setTimeout(() => document.getElementById('hnClient').focus(), 60);
 }
 function gsHomeNewStart(){
-  const client = document.getElementById('hnClient').value.trim(), equip = document.getElementById('hnEquip').value.trim(), by = document.getElementById('hnBy').value.trim();
-  if(!client || !equip || !by){ document.getElementById('hnMsg').textContent = 'Please fill in client, equipment and selected by.'; return; }
+  const client = document.getElementById('hnClient').value.trim(), desc = document.getElementById('hnEquip').value.trim(), by = document.getElementById('hnBy').value.trim();
+  const cap = ((document.getElementById('hnCap') || {}).value || '').trim();
+  const equip = window.gsEqJoin ? window.gsEqJoin(cap, desc) : ((cap ? cap + 'KL ' : '') + desc).trim();
+  if(!client || !desc || !by){ document.getElementById('hnMsg').textContent = 'Please fill in client, description and selected by.'; return; }
   const scope = {gb: hnS_gb.checked, shaft: hnS_shaft.checked, agit: hnS_agit.checked};
   if(!scope.gb && !scope.shaft && !scope.agit){ document.getElementById('hnMsg').textContent = 'Tick at least one calculation.'; return; }
   document.getElementById('hnMsg').textContent = '';
@@ -9177,7 +9328,7 @@ function gsHomeNewStart(){
     const bar = document.getElementById('gsRestoreBar'); if(bar) bar.remove();
   }catch(e){}
   const set = (id, v) => { const el = document.getElementById(id); if(!el) return; el.value = v; el.dispatchEvent(new Event('input', {bubbles: true})); el.dispatchEvent(new Event('change', {bubbles: true})); };
-  set('clientName', client); set('equipDesc', equip);
+  set('clientName', client); set('equipDesc', equip); set('minSf', '1.5'); set('sh_bush', 'no'); set('sh_shaftOD', '80');
   const sel = document.getElementById('selectedBy');
   if(sel){ const o = [...sel.options].find(x => x.value.toLowerCase() === by.toLowerCase());
     if(o) set('selectedBy', o.value); else { set('selectedBy', '__custom__'); set('selectedByCustom', by); } }
@@ -11115,6 +11266,9 @@ function sweepHint(){ const sw = $('sh_sweep'); if(sw && !sw.dataset.hint){ sw.d
 sweepHint();
 
 /* ---------- 3. client / equipment / selected by are needed to save ---------- */
+// equipment = capacity (KL, number) + description; stored together as "5KL GLR REACTOR"
+window.gsEqJoin = (cap, desc) => { cap = String(cap == null ? '' : cap).trim(); desc = String(desc == null ? '' : desc).trim(); return ((cap && +cap > 0 ? (+cap) + 'KL ' : '') + desc).trim(); };
+window.gsEqSplit = eq => { eq = String(eq == null ? '' : eq).trim(); const m = eq.match(/^(\d+(?:\.\d+)?)\s*(?:KL|K\.L\.|KLTR|KLT|M3|M³|CUM)\b\.?\s*[-–,:]?\s*(.*)$/i); return m ? {cap: m[1], desc: m[2].trim()} : {cap: '', desc: eq}; };
 const need = () => { const c = ($('clientName') || {}).value || '', e = ($('equipDesc') || {}).value || '', b = ($('selectedBy') || {}).value || '';
   return !(c.trim() && e.trim() && b.trim()); };
 function infoModal(title, onOk, onCancel){
@@ -11124,7 +11278,8 @@ function infoModal(title, onOk, onCancel){
   const opts = by ? [...by.options].map(o => `<option value="${esc(o.value)}" ${o.value === by.value ? 'selected' : ''}>${esc(o.textContent)}</option>`).join('') : '';
   m.innerHTML = `<div class="gq gq-wide" role="dialog"><h3>${esc(title)}</h3><p class="gq-p">These details name the entry in History, on the Home page and in every report.</p>
     <label class="gq-l">Client name <b>*</b><input id="giClient" type="text" value="${esc(($('clientName') || {}).value || '')}" placeholder="e.g. ABC Industries"></label>
-    <label class="gq-l">Equipment description <b>*</b><input id="giEquip" type="text" value="${esc(($('equipDesc') || {}).value || '')}" placeholder="e.g. 5KL Reactor"></label>
+    <div class="gq-2"><label class="gq-l">Equipment capacity <span class="gq-u">KL</span><input id="giCap" type="number" step="any" min="0" value="${esc(gsEqSplit(($('equipDesc') || {}).value).cap)}" placeholder="e.g. 5"></label>
+    <label class="gq-l">Description <b>*</b><input id="giEquip" type="text" value="${esc(gsEqSplit(($('equipDesc') || {}).value).desc)}" placeholder="e.g. GLR REACTOR · SS316 · R-101"></label></div>
     <label class="gq-l">Selected by <b>*</b><select id="giBy">${opts}</select></label>
     <div class="gq-err" id="giErr"></div>
     <div class="gq-f"><button type="button" class="btn btn-secondary" data-g="0">Cancel</button><button type="button" class="btn btn-primary" data-g="1">💾 Save</button></div></div>`;
@@ -11132,8 +11287,8 @@ function infoModal(title, onOk, onCancel){
   const first = [$('giClient'), $('giEquip'), $('giBy')].find(x => !String(x.value).trim()) || $('giClient'); setTimeout(() => first.focus(), 40);
   const close = () => { m.classList.remove('show'); m.onclick = null; m.onkeydown = null; };
   const ok = () => {
-    const c = $('giClient').value.trim(), eq = $('giEquip').value.trim(), b = $('giBy').value;
-    const miss = [!c && 'client name', !eq && 'equipment description', !b && 'selected by'].filter(Boolean);
+    const c = $('giClient').value.trim(), eq = gsEqJoin($('giCap').value, $('giEquip').value), b = $('giBy').value;
+    const miss = [!c && 'client name', !$('giEquip').value.trim() && 'description', !b && 'selected by'].filter(Boolean);
     if(miss.length){ $('giErr').textContent = 'Please fill in: ' + miss.join(', ') + '.'; return; }
     const set = (id, v) => { const el = $(id); if(!el) return; el.value = v; el.dispatchEvent(new Event('input', {bubbles: true})); el.dispatchEvent(new Event('change', {bubbles: true})); };
     set('clientName', c); set('equipDesc', eq); set('selectedBy', b);
@@ -11430,54 +11585,495 @@ new MutationObserver(() => { try{ paint(); }catch(e){} }).observe(document.docum
 })();
 
 </script>
-
-<!-- GEARSELECT PWA install support -->
-<button id="gsPwaInstall" type="button" aria-label="Install GEARSELECT">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg>
-  Install GEARSELECT
-</button>
-<div id="gsPwaHint" role="status" aria-live="polite">
-  <button type="button" aria-label="Close install instructions" onclick="this.parentElement.classList.remove('visible')">×</button>
-  <b>Install GEARSELECT on iPhone/iPad</b><br>
-  Tap <b>Share</b> in Safari, then choose <b>Add to Home Screen</b> and tap <b>Add</b>.
-</div>
 <script>
+/* =====================================================================
+   v1.2.4 — capacity + description, vessel volume & liquid height from
+   filled volume, baffle suggestions, close calculation, history keeps only
+   the selected calculations, no stale gearbox results after a re-search.
+   ===================================================================== */
 (function(){
-  const installBtn = document.getElementById('gsPwaInstall');
-  const hint = document.getElementById('gsPwaHint');
-  if(!installBtn) return;
-  let deferredPrompt = null;
-  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  if(isStandalone) return;
-  if(isIOS){
-    installBtn.classList.add('visible');
-    installBtn.addEventListener('click', () => hint && hint.classList.toggle('visible'));
-  }
-  window.addEventListener('beforeinstallprompt', event => {
-    event.preventDefault();
-    deferredPrompt = event;
-    installBtn.classList.add('visible');
-  });
-  installBtn.addEventListener('click', async () => {
-    if(!deferredPrompt) return;
-    deferredPrompt.prompt();
-    try { await deferredPrompt.userChoice; } catch(e) {}
-    deferredPrompt = null;
-    installBtn.classList.remove('visible');
-  });
-  window.addEventListener('appinstalled', () => {
-    installBtn.classList.remove('visible');
-    if(hint) hint.classList.remove('visible');
-  });
-  // Service workers require HTTPS (or localhost). LAN HTTP remains fully usable as a responsive website.
-  if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js', {scope: './'}).catch(err => console.warn('GEARSELECT offline support unavailable:', err));
-    });
-  }
-})();
-</script>
+const $ = id => document.getElementById(id);
+const esc = s => escapeHtml(String(s == null ? '' : s));
+const num = id => { const v = parseFloat(($(id) || {}).value); return isFinite(v) ? v : 0; };
+const fire = (el, ev) => el && el.dispatchEvent(new Event(ev, {bubbles: true}));
+const f3 = v => (v == null || !isFinite(v)) ? '—' : (+v).toLocaleString('en-US', {maximumFractionDigits: 3});
+const f0 = v => (v == null || !isFinite(v)) ? '—' : Math.round(v).toLocaleString('en-US');
 
+/* ---------- 1. equipment capacity + description ---------- */
+let eqBusy = false;
+function eqCompose(){
+  const d = $('equipDesc'); if(!d) return;
+  const v = gsEqJoin(($('equipCap') || {}).value, ($('equipType') || {}).value);
+  if(d.value !== v){ eqBusy = true; d.value = v; fire(d, 'input'); fire(d, 'change'); eqBusy = false; }
+}
+function eqSplitIn(){
+  if(eqBusy) return; const d = $('equipDesc'); if(!d) return;
+  const p = gsEqSplit(d.value), c = $('equipCap'), t = $('equipType');
+  if(c && c.value !== p.cap) c.value = p.cap;
+  if(t && t.value !== p.desc) t.value = p.desc;
+  volAutoFromCap();
+}
+document.addEventListener('input', e => {
+  const id = e.target && e.target.id;
+  if(id === 'equipCap' || id === 'equipType'){ eqCompose(); if(id === 'equipCap') volAutoFromCap(); }
+  else if(id === 'equipDesc') eqSplitIn();
+}, true);
+document.addEventListener('change', e => { if(e.target && e.target.id === 'equipDesc') eqSplitIn(); }, true);
+// the hidden field can also be set without events (reset / restore): keep the two boxes in step
+setInterval(() => { const d = $('equipDesc'), c = $('equipCap'), t = $('equipType'); if(!d || !c || !t || eqBusy) return;
+  if(gsEqJoin(c.value, t.value) !== d.value.trim() && document.activeElement !== c && document.activeElement !== t) eqSplitIn(); }, 700);
+eqSplitIn();
+
+/* ---------- 2. vessel volume (vertical vessel, CSI method: ASME F&D f = 1, k = 0.1 convex · ellipsoidal a = D/4 · spherical) ---------- */
+function headModel(dish, D){
+  const R0 = D / 2;
+  if(dish === '2:1 Elliptical') return {a: D / 4, r: y => R0 * Math.sqrt(Math.max(0, 1 - (y / (D / 4)) ** 2))};
+  if(dish === 'Hemispherical') return {a: R0, r: y => Math.sqrt(Math.max(0, R0 * R0 - y * y))};
+  if(dish === '10% Torispherical' || dish === 'Torospherical'){
+    const Rc = 1 * D, rk = 0.1 * D, xc = R0 - rk, y0 = -Math.sqrt((Rc - rk) ** 2 - xc * xc), yk = rk * (-y0) / (Rc - rk), a = Rc + y0;
+    return {a, r: y => y <= yk ? xc + Math.sqrt(Math.max(0, rk * rk - y * y)) : Math.sqrt(Math.max(0, Rc * Rc - (y - y0) ** 2))};
+  }
+  return {a: 0, r: () => R0};
+}
+// volume of a head filled to depth h measured from its apex (mm → mm³), Simpson's rule
+function headVol(m, h){
+  if(!(m.a > 0) || !(h > 0)) return 0; h = Math.min(h, m.a);
+  const y1 = m.a - h, y2 = m.a, n = 240, dy = (y2 - y1) / n; let sum = 0;
+  for(let i = 0; i <= n; i++){ const y = y1 + i * dy, w = (i === 0 || i === n) ? 1 : (i % 2 ? 4 : 2); sum += w * Math.PI * m.r(y) ** 2; }
+  return sum * dy / 3;
+}
+// volume of the top head filled from its tangent line up to height t
+function headVolTop(m, t){
+  if(!(m.a > 0) || !(t > 0)) return 0; t = Math.min(t, m.a);
+  const n = 240, dy = t / n; let sum = 0;
+  for(let i = 0; i <= n; i++){ const y = i * dy, w = (i === 0 || i === n) ? 1 : (i % 2 ? 4 : 2); sum += w * Math.PI * m.r(y) ** 2; }
+  return sum * dy / 3;
+}
+function vesselVolumes(D, L, dish){
+  const m = headModel(dish, D), Vh = headVol(m, m.a), Vs = Math.PI * D * D / 4 * L, Vt = 2 * Vh + Vs, Htot = 2 * m.a + L;
+  const VatH = H => { if(H <= 0) return 0; let v = headVol(m, Math.min(H, m.a)); if(H > m.a) v += Math.PI * D * D / 4 * Math.min(H - m.a, L); if(H > m.a + L) v += headVolTop(m, H - m.a - L); return v; };
+  return {m, Vh, Vs, Vt, Htot, VatH};
+}
+function levelFor(vv, V){
+  if(!(V > 0)) return 0; if(V >= vv.Vt) return vv.Htot;
+  let lo = 0, hi = vv.Htot; for(let i = 0; i < 60; i++){ const mid = (lo + hi) / 2; if(vv.VatH(mid) < V) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+}
+let VOL = {};
+function agVolState(){
+  const D = num('ag_D'), L = num('ag_L'), dish = ($('ag_dish') || {}).value || 'Flat', Vin = num('ag_Vfill');
+  const key = [D, L, dish, Vin].join('|'); if(VOL.key === key) return VOL;
+  VOL = {key};
+  if(!(D > 0 && L >= 0)) return VOL;
+  const vv = vesselVolumes(D, L, dish), Vt = vv.Vt / 1e9;
+  VOL.Vt = Vt; VOL.Vhead = vv.Vh / 1e9; VOL.Vshell = vv.Vs / 1e9; VOL.Htot = vv.Htot; VOL.dish = dish; VOL.a = vv.m.a;
+  if(Vin > 0){ VOL.V = Vin; VOL.over = Vin > Vt + 1e-9; VOL.H = levelFor(vv, Vin * 1e9); VOL.pct = Vin / Vt * 100; }
+  return VOL;
+}
+window.agVolState = agVolState;
+window.agVolText = () => { const v = agVolState(); if(!v.Vt) return ''; return `gross ${f3(v.Vt)} m³ (TL-TL ${f3(v.Vshell)} + 2 heads × ${f3(v.Vhead)})` + (v.V ? ` · filled ${f3(v.V)} KL → liquid height ${f0(v.H)} mm · fill ${v.pct.toFixed(1)} %` : ''); };
+function volAutoFromCap(){
+  const vf = $('ag_Vfill'), c = $('equipCap'); if(!vf || !c) return;
+  if(vf.dataset.auto === '0') return;
+  const cap = parseFloat(c.value);
+  const v = cap > 0 ? String(cap) : '';
+  if(vf.value !== v){ vf.value = v; vf.dataset.auto = '1'; volPaint(); try{ agRefreshAuto(); agCalcRender(); }catch(e){} }
+}
+function volPaint(){
+  const box = $('ag_volBox'), hb = $('ag_volH'), sw = $('ag_HliqVol'), note = $('ag_VfillNote'), vf = $('ag_Vfill'); if(!box) return;
+  const v = agVolState();
+  if(note) note.textContent = vf && vf.dataset.auto === '1' && vf.value ? 'auto = capacity' : 'gives liquid height';
+  if(!v.Vt){ box.innerHTML = ''; if(hb) hb.innerHTML = ''; return; }
+  const fill = v.V ? Math.min(100, v.pct) : 0;
+  const head = v.dish === '10% Torispherical' ? 'ASME F&amp;D · f 1 · k 0.1' : v.dish === '2:1 Elliptical' ? 'ellipsoidal · depth D/4' : v.dish === 'Hemispherical' ? 'spherical dish · depth D/2' : 'flat';
+  box.innerHTML = `<div class="agv-row"><div><small title="Gross volume">Gross</small><b>${f3(v.Vt)}<u>m³</u></b></div>
+      <div><small>Filled</small><b>${v.V ? f3(v.V) : '—'}<u>KL</u></b></div>
+      <div><small>Fill</small><b class="${v.over ? 'bad' : ''}">${v.V ? v.pct.toFixed(1) : '—'}<u>%</u></b></div>
+      <div><small title="Liquid height from the bottom">Height</small><b>${v.V ? f0(v.H) : '—'}<u>mm</u></b></div></div>
+    <div class="agv-bar ${v.over ? 'over' : ''}"><i style="width:${fill}%"></i></div>
+    <div class="agv-n"><span>${head}</span><span>shell ${f3(v.Vshell)} + heads 2 × ${f3(v.Vhead)} m³</span></div>
+    ${v.over ? '<div class="agv-w">Filled volume is more than the gross volume — check vessel ID / shell length.</div>' : ''}`;
+  if(hb) hb.innerHTML = v.V ? `<span class="vchip ${v.over ? 'bad' : ''}" title="Liquid height for the filled volume ${f3(v.V)} KL">⛁ ${f0(v.H)} mm · ${v.pct.toFixed(1)} %</span>` : '';
+  if(sw){ sw.disabled = !v.V; sw.closest('.gs-switch').classList.toggle('dis', !v.V); }
+}
+// liquid height from volume when the switch is on
+if(typeof agRefreshAuto === 'function'){
+  const o = agRefreshAuto;
+  agRefreshAuto = function(){
+    const r = o.apply(this, arguments);
+    try{
+      const sw = $('ag_HliqVol'), lh = $('ag_Hliq'), man = $('ag_HliqMan'), nt = $('ag_HliqNote');
+      const v = agVolState();
+      if(sw && sw.checked && v.V && v.H > 0){
+        if(man && man.checked){ man.checked = false; }
+        lh.value = Math.round(v.H * 10) / 10; lh.readOnly = true;
+        if(nt) nt.textContent = '= from filled volume';
+      }
+      bafSug();
+    }catch(e){}
+    volPaint();
+    return r;
+  };
+}
+document.addEventListener('input', e => { const id = e.target && e.target.id; if(id === 'ag_Vfill') e.target.dataset.auto = e.target.value === '' ? '1' : '0'; if(id === 'ag_Vfill' || id === 'ag_D' || id === 'ag_L'){ VOL = {}; volPaint(); } });
+document.addEventListener('change', e => {
+  const id = e.target && e.target.id;
+  if(id === 'ag_HliqVol'){ if(e.target.checked){ const m = $('ag_HliqMan'); if(m && m.checked){ m.checked = false; } } try{ agRefreshAuto(); agCalcRender(); shCalculate(); }catch(x){} }
+  if(id === 'ag_HliqMan' && e.target.checked){ const s = $('ag_HliqVol'); if(s && s.checked){ s.checked = false; try{ agRefreshAuto(); agCalcRender(); }catch(x){} } }
+  if(id === 'ag_dish' || id === 'ag_Vfill'){ VOL = {}; volPaint(); }
+});
+// restore / save: the new switch and the "auto" flag of the filled volume
+if(typeof gsCollectAgit === 'function'){
+  const o = gsCollectAgit;
+  gsCollectAgit = function(){ const r = o.apply(this, arguments); try{ if(r && r.vals){ r.vals.ag_VfillAuto = (($('ag_Vfill') || {}).dataset || {}).auto || ''; } }catch(e){} return r; };
+}
+if(typeof gsRestoreAgit === 'function'){
+  const o = gsRestoreAgit;
+  gsRestoreAgit = function(r){
+    const vf = $('ag_Vfill'); if(vf){ vf.value = ''; vf.dataset.auto = '1'; }
+    const sw = $('ag_HliqVol'); if(sw) sw.checked = false;
+    const out = o.apply(this, arguments);
+    try{
+      const a = r && r.agitInputs && r.agitInputs.vals;
+      if(a){ if(vf && 'ag_Vfill' in a){ vf.value = a.ag_Vfill || ''; vf.dataset.auto = a.ag_VfillAuto || (a.ag_Vfill ? '0' : '1'); }
+        if(sw && a.ag_HliqVol){ sw.checked = true; } }
+      if(vf && vf.dataset.auto !== '0') volAutoFromCap();
+      if(a && a.ag_gB == null){ const g = $('ag_gB'); if(g && !g.value) g.value = 25; }
+      VOL = {}; agRefreshAuto(); agCalcRender();
+    }catch(e){}
+    return out;
+  };
+}
+
+/* ---------- 3. baffle suggestions (like the impeller guidance) ---------- */
+function bafSug(){
+  const D = num('ag_D'), L = num('ag_L');
+  const std = {Bw: D > 0 ? Math.ceil(D / 12 / 5) * 5 : 0, hB: L, gB: 25};
+  const lbl = {Bw: `std D/12 → ${f0(std.Bw)} mm`, hB: `std TL-TL → ${f0(L)} mm`, gB: 'std 25 mm'};
+  document.querySelectorAll('.ag-sug[data-sug]').forEach(el => {
+    const k = el.dataset.sug, inp = $('ag_' + k), v = parseFloat(inp && inp.value), s = std[k];
+    const off = isFinite(v) && s > 0 && Math.abs(v - s) > 0.5;
+    el.innerHTML = `<span>${lbl[k]}</span>${off ? ` <button type="button" class="ag-sugb" data-use="${k}" title="Use the suggested value">use ${f0(s)}</button>` : ' <i>✓</i>'}`;
+    el.classList.toggle('off', off);
+  });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.ag-sugb'); if(!b) return;
+  const k = b.dataset.use, inp = $('ag_' + k); if(!inp) return;
+  e.preventDefault();
+  if(k === 'Bw' || k === 'hB'){ inp.dataset.auto = '1'; } else inp.value = 25;
+  try{ agRefreshAuto(); } catch(x){}
+  if(k === 'gB') fire(inp, 'input'); else { try{ agCalcRender(); }catch(x){} }
+  try{ if(typeof gsEditMarkDirty === 'function') gsEditMarkDirty(); }catch(x){}
+  bafSug();
+});
+document.addEventListener('input', e => { if(e.target && /^ag_(Bw|hB|gB|D|L)$/.test(e.target.id)) bafSug(); });
+
+/* ---------- 4. close calculation → home ---------- */
+function closeCalc(){
+  const hasRec = typeof gsHistEditKey !== 'undefined' && gsHistEditKey && typeof histFind === 'function' && histFind(gsHistEditKey);
+  const dirty = typeof GS_EDIT !== 'undefined' && GS_EDIT.dirty;
+  const started = !!((($('clientName') || {}).value || '').trim() || state.selected.size);
+  if(dirty && !confirm('You have unsaved changes.\n\nOK = discard them and close\nCancel = go back and save')) return;
+  if(!dirty && !hasRec && started && typeof gsHistMode !== 'undefined' && gsHistMode !== 'session' && !confirm('This calculation is not saved in History.\n\nOK = close anyway\nCancel = go back')) return;
+  try{ gsHistEditKey = null; gsHistDupPending = false; gsHistMode = null; gsRevPushed = false; GS_EDIT.dirty = false; GS_EDIT.lastSaved = null; }catch(e){}
+  try{ gsHistShaftLink = null; }catch(e){}
+  const rb = $('gsRestoreBar'); if(rb) rb.remove();
+  try{ gsEditBar(); }catch(e){}
+  try{ gsHomeShow(); }catch(e){}
+  try{ window.gsKPaint && window.gsKPaint(); }catch(e){}
+}
+window.gsCloseCalc = closeCalc;
+function addClose(){
+  const nav = document.querySelector('#gkHead .gk-nav');
+  if(nav && !nav.querySelector('[data-gk="close"]')){
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.gk = 'close'; b.className = 'gk-close'; b.title = 'Close this calculation and go to the start page';
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Close</span>';
+    nav.appendChild(b);
+  }
+  const hb = $('btnHome');
+  if(hb && !$('btnCloseCalc')){
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'btnCloseCalc'; b.className = hb.className; b.title = 'Close this calculation and go to the start page';
+    b.innerHTML = '✕ Close'; hb.insertAdjacentElement('afterend', b);
+  }
+}
+document.addEventListener('click', e => { if(e.target.closest && e.target.closest('[data-gk="close"], #btnCloseCalc')){ e.preventDefault(); e.stopPropagation(); closeCalc(); } }, true);
+addClose(); setTimeout(addClose, 800); setTimeout(addClose, 2500);
+
+/* ---------- 5. history keeps only the selected calculations ---------- */
+function clean(r){
+  if(!r || !r.scope) return;
+  if(r.scope.shaft === false){ delete r.shaft; delete r.shaftInputs; }
+  if(r.scope.agit === false){ delete r.agitInputs; if(r.agit && !r.agit.fromScope) delete r.agit; }
+}
+if(typeof histPersist === 'function'){
+  const o = histPersist;
+  histPersist = function(){ try{ gearHistory.forEach(clean); }catch(e){} return o.apply(this, arguments); };
+}
+if(typeof gsHistAttachShaftNow === 'function'){
+  const o = gsHistAttachShaftNow;
+  gsHistAttachShaftNow = function(){ if(typeof GS_SCOPE !== 'undefined' && !GS_SCOPE.shaft) return; return o.apply(this, arguments); };
+}
+
+/* ---------- 6. no stale gearbox results when the ticked gearbox drops out of a new search ---------- */
+function staleCheck(){
+  if(state.selected.size) return;
+  const cb = $('calcBody'); if(cb && cb.innerHTML) cb.innerHTML = '';
+  ['calcPanel', 'reportPanel'].forEach(id => { const el = $(id); if(el) el.style.display = 'none'; });
+  if(typeof shaftSyncSource !== 'undefined' && shaftSyncSource){
+    shaftSyncSource = null;
+    const ban = $('shSyncBanner'); if(ban) ban.innerHTML = '🔗 No gearbox ticked — RPM set to the required output RPM. Tick a gearbox in the Gearbox tab to use its actual RPM.';
+    const rq = parseFloat(($('reqRpm') || {}).value), sr = $('sh_rpm'); if(sr && rq > 0) sr.value = rq;
+    try{ agSyncRpm(); agCalcRender(); }catch(e){}
+    try{ shCalculate(); }catch(e){}
+  }
+}
+if(typeof renderResults === 'function'){
+  const o = renderResults;
+  renderResults = function(){ const r = o.apply(this, arguments); setTimeout(staleCheck, 0); return r; };
+}
+document.addEventListener('change', e => { if(e.target && e.target.classList && e.target.classList.contains('rowchk')) setTimeout(staleCheck, 30); });
+
+setTimeout(() => { try{ VOL = {}; volAutoFromCap(); agRefreshAuto(); bafSug(); volPaint(); }catch(e){} }, 300);
+})();
+
+</script>
+<script>
+/* =====================================================================
+   v1.2.5 — liquid height: no "enter manually" (auto from dish + TL-TL, or
+   from the filled volume) · Auto fill button: every input to the standard
+   value from the guidance, with a preview of what changes.
+   ===================================================================== */
+(function(){
+const $ = id => document.getElementById(id);
+const esc = s => escapeHtml(String(s == null ? '' : s));
+const fire = (el, ev) => el && el.dispatchEvent(new Event(ev, {bubbles: true}));
+const ceil5 = x => Math.ceil(x / 5 - 1e-9) * 5;
+
+/* ---------- 1. liquid height: manual entry removed ---------- */
+function noManual(){
+  const m = $('ag_HliqMan'); if(!m) return;
+  if(m.checked){ m.checked = false; fire(m, 'change'); }
+  const lh = $('ag_Hliq'); if(lh) lh.readOnly = true;
+}
+if(typeof gsRestoreAgit === 'function'){
+  const o = gsRestoreAgit;
+  gsRestoreAgit = function(){ const r = o.apply(this, arguments); try{ noManual(); agRefreshAuto(); agCalcRender(); }catch(e){} return r; };
+}
+noManual();
+
+/* ---------- 2. standard values ---------- */
+function pct(txt, base){
+  const m = String(txt || '').match(/(\d+(?:\.\d+)?)\s*(?:[-–]|to)?\s*(\d+(?:\.\d+)?)?\s*%/);
+  if(!m || !(base > 0)) return null;
+  const a = +m[1], b = m[2] ? +m[2] : a;
+  return (a + b) / 2 / 100 * base;
+}
+function firstNum(txt){ const m = String(txt || '').match(/(\d+(?:\.\d+)?)/); return m ? +m[1] : null; }
+function stdStage(st, k){
+  const D = agN('ag_D') || agVesselD(), def = agStageDefault(st.type, +st.elev || 0), g = gsGuideRowFor(st);
+  const o = {sweep: def.sweep, blades: def.blades, angle: def.angle, width: def.width, anchorH: def.anchorH, src: g ? 'guidance' : 'default'};
+  if(g){
+    const sw = pct(g[1], D); if(sw) o.sweep = ceil5(sw);
+    const nb = firstNum(g[2]); if(nb) o.blades = nb;
+    const an = firstNum(g[3]); if(an != null && !AG_NOANGLE.includes(st.type)) o.angle = an;
+    const wd = pct(g[4], o.sweep); if(wd) o.width = Math.ceil(wd / 10 - 1e-9) * 10;
+    if(st.type === 'ANCHOR'){ o.anchorH = /\/\s*2/.test(g[6] || '') ? Math.round(o.sweep / 2) : o.sweep; }
+    if(st.type === 'MIG' || (st.type === 'CUSTOM' && g[5])){ o.np = firstNum(g[5]); }
+  }
+  if(st.type !== 'ANCHOR') o.anchorH = st.anchorH || '';
+  if(AG_NOANGLE.includes(st.type)) o.angle = st.angle;
+  return o;
+}
+function plan(){
+  const ch = [];
+  const add = (grp, label, cur, val, apply, unit) => { const same = String(cur) === String(val) || (+cur === +val && cur !== '' && val !== ''); ch.push({grp, label, cur, val, apply, unit: unit || '', same}); };
+  const v = id => ($(id) || {}).value;
+  // vessel
+  const cap = parseFloat(v('equipCap'));
+  if(cap > 0) add('Vessel', 'Filled volume', v('ag_Vfill'), String(cap), () => { const f = $('ag_Vfill'); f.value = cap; f.dataset.auto = '1'; }, 'KL (= capacity)');
+  // baffles
+  const D = parseFloat(v('ag_D')) || 0, L = parseFloat(v('ag_L')) || 0;
+  if(D > 0) add('Baffles', 'Width', v('ag_Bw'), String(agCeil(D / 12, 5)), () => { $('ag_Bw').dataset.auto = '1'; }, 'mm (D/12)');
+  if(L > 0) add('Baffles', 'Length', v('ag_hB'), String(L), () => { $('ag_hB').dataset.auto = '1'; }, 'mm (TL-TL)');
+  add('Baffles', 'Wall gap', v('ag_gB'), '25', () => { $('ag_gB').value = 25; }, 'mm');
+  // drive
+  add('Drive', 'Drive efficiency', v('ag_eff'), '95', () => { $('ag_eff').value = 95; }, '%');
+  add('Drive', 'Service factor', v('ag_sf'), '1.25', () => { $('ag_sf').value = 1.25; }, '×');
+  const ms = $('ag_motorSel'); if(ms) add('Drive', 'Motor', ms.value ? ms.value + ' HP (own)' : 'Auto', 'Auto', () => { ms.value = ''; }, 'next standard size');
+  // impeller stages
+  (SH_STAGES || []).forEach((st, k) => {
+    const s = stdStage(st, k), nm = `Stage ${k + 1} · ${agStageName(st)}`;
+    add(nm, 'Sweep Ø', st.sweep, s.sweep, () => { st.sweep = s.sweep; }, 'mm');
+    if(!['ANCHOR', 'RIBBON'].includes(st.type)) add(nm, 'Blades', st.blades, s.blades, () => { st.blades = s.blades; }, 'nos.');
+    if(!AG_NOANGLE.includes(st.type)) add(nm, 'Blade angle', st.angle, s.angle, () => { st.angle = s.angle; }, '°');
+    add(nm, 'Blade width', st.width, s.width, () => { st.width = s.width; }, 'mm');
+    if(st.type === 'ANCHOR') add(nm, 'Anchor height', st.anchorH, s.anchorH, () => { st.anchorH = s.anchorH; }, 'mm');
+    if(s.np && st.adv) add(nm, 'Power number', st.adv.np, s.np, () => { st.adv.np = s.np; }, 'Np');
+    if(st.type === 'ANCHOR' && st.adv){ add(nm, 'Bottom clearance / member width', (st.adv.cnAuto === false || st.adv.wbAuto === false) ? 'manual' : 'auto', 'auto', () => { st.adv.cnAuto = true; st.adv.wbAuto = true; }, '= elevation · = arm width'); }
+  });
+  return ch;
+}
+function apply(list){
+  list.forEach(c => { try{ c.apply(); }catch(e){} });
+  try{ agGateAuto(); }catch(e){}
+  try{ shStagesSave(); shStagesRender(); }catch(e){}
+  ['ag_Vfill', 'ag_gB', 'ag_eff', 'ag_sf'].forEach(id => fire($(id), 'input'));
+  fire($('ag_motorSel'), 'change');
+  try{ agRefreshAuto(); agCalcRender(); shCalculate(); }catch(e){}
+  try{ if(typeof gsEditMarkDirty === 'function') gsEditMarkDirty(); }catch(e){}
+}
+function openAuto(){
+  const ch = plan(), diff = ch.filter(c => !c.same);
+  let m = $('gsAutoFill');
+  if(!m){ m = document.createElement('div'); m.id = 'gsAutoFill'; m.className = 'gq-bg'; document.body.appendChild(m); }
+  const groups = [...new Set(ch.map(c => c.grp))];
+  const rows = groups.map(g => `<tr class="af-g"><td colspan="4">${esc(g)}</td></tr>` + ch.filter(c => c.grp === g).map(c => `<tr class="${c.same ? 'af-same' : 'af-ch'}">
+      <td>${c.same ? '' : `<input type="checkbox" data-af="${ch.indexOf(c)}" checked>`}</td><td>${esc(c.label)}</td>
+      <td class="af-cur">${esc(c.cur === '' || c.cur == null ? '—' : c.cur)}</td><td class="af-new">${c.same ? '<i>✓ standard</i>' : '<b>' + esc(c.val) + '</b>'} <small>${esc(c.unit)}</small></td></tr>`).join('')).join('');
+  m.innerHTML = `<div class="gq af" role="dialog"><h3>✨ Auto fill — standard details</h3>
+    <p class="gq-p">${diff.length ? `<b>${diff.length}</b> value(s) differ from the standard. Untick any you want to keep.` : 'Everything already has the standard value.'} Process data (density, viscosity, speed), vessel size, impeller types and elevations are not changed.</p>
+    <div class="af-tw"><table class="af-t"><thead><tr><th></th><th>Item</th><th>Now</th><th>Standard</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="gq-f"><button type="button" class="btn btn-secondary" data-af-x>Cancel</button><button type="button" class="btn btn-primary" data-af-ok ${diff.length ? '' : 'disabled'}>✨ Fill ${diff.length} value(s)</button></div></div>`;
+  m.classList.add('show');
+  const count = () => { const n = m.querySelectorAll('input[data-af]:checked').length; const b = m.querySelector('[data-af-ok]'); b.textContent = `✨ Fill ${n} value(s)`; b.disabled = !n; };
+  m.onchange = count;
+  m.onclick = e => {
+    if(e.target === m || e.target.closest('[data-af-x]')){ m.classList.remove('show'); return; }
+    if(e.target.closest('[data-af-ok]')){
+      const sel = [...m.querySelectorAll('input[data-af]:checked')].map(i => ch[+i.dataset.af]);
+      apply(sel); m.classList.remove('show');
+      try{ gsToastMsg(`Auto fill: ${sel.length} value(s) set to standard`); }catch(x){}
+    }
+  };
+  m.onkeydown = e => { if(e.key === 'Escape') m.classList.remove('show'); };
+}
+window.gsAutoFill = openAuto;
+function addBtn(){
+  const g = document.querySelector('#agitRoot .ag-guide, .ag-guide'); if(!g || $('ag_autoFill')) return;
+  const b = document.createElement('button'); b.type = 'button'; b.id = 'ag_autoFill'; b.className = 'btn btn-secondary ag-guide ag-auto';
+  b.title = 'Fill every input with the standard value (guidance) — shows what changes first'; b.textContent = '✨ Auto fill';
+  b.addEventListener('click', openAuto); g.insertAdjacentElement('afterend', b);
+}
+addBtn(); setTimeout(addBtn, 800);
+})();
+
+</script>
+<script>
+/* =====================================================================
+   v1.3.0 — Phone layout ("Mobile A"): app bar + bottom tabs, step chips,
+   card lists. Switches on by itself when the screen is phone-sized.
+   ===================================================================== */
+(function(){
+const $ = id => document.getElementById(id);
+const R = document.documentElement;
+const IC = {
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  fan: '<circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 2-7 5-7 0 4-2 6-5 7zM14 12c4 0 7 2 7 5-4 0-6-2-7-5zM12 14c0 4-2 7-5 7 0-4 2-6 5-7zM10 12c-4 0-7-2-7-5 4 0 6 2 7 5z"/>',
+  gear: '<circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  shaft: '<path d="M12 2v20M8 18h8M9 12h6"/>',
+  hist: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'
+};
+const I = (k, s) => `<svg viewBox="0 0 24 24" width="${s || 22}" height="${s || 22}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+
+function pref(){ try{ return (JSON.parse(localStorage.getItem('gearselect-ui') || '{}').device) || 'auto'; }catch(e){ return 'auto'; } }
+function phoneWanted(){ const p = pref(); if(p === 'phone') return true; if(p === 'desktop') return false; return Math.min(window.innerWidth, screen.width || 9999) < 700; }
+let savedLayout = null;
+function apply(){
+  const on = phoneWanted();
+  R.classList.toggle('gs-phone', on);
+  if(on){
+    if(R.dataset.applayout !== 'process'){ savedLayout = R.dataset.applayout || 'normal'; R.dataset.applayout = 'process'; }
+    build();
+  } else if(savedLayout){ R.dataset.applayout = savedLayout; savedLayout = null; }
+  paint();
+}
+// the layout setting may be re-applied by Settings: keep Process on a phone
+new MutationObserver(() => { if(R.classList.contains('gs-phone') && R.dataset.applayout !== 'process'){ savedLayout = R.dataset.applayout; R.dataset.applayout = 'process'; } })
+  .observe(R, {attributes: true, attributeFilter: ['data-applayout']});
+
+function build(){
+  if(!$('mbTabs')){
+    const t = document.createElement('nav'); t.id = 'mbTabs'; t.className = 'mb-tabs';
+    t.innerHTML = [['home', 'Home', 'home'], ['agit', 'Agitator', 'fan'], ['calc', 'Gearbox', 'gear'], ['shaft', 'Shaft', 'shaft'], ['history', 'History', 'hist']]
+      .map(([k, l, ic]) => `<button type="button" data-mb="${k}">${I(ic)}<span>${l}</span></button>`).join('');
+    document.body.appendChild(t);
+  }
+  const h = $('gkHead');
+  if(h && !$('mbTitle')){
+    const home = document.createElement('button'); home.type = 'button'; home.className = 'mb-ib mb-only'; home.dataset.home = 'home'; home.innerHTML = I('home', 20); home.title = 'Home';
+    const tt = document.createElement('div'); tt.id = 'mbTitle'; tt.className = 'mb-title mb-only'; tt.dataset.gk = 'info';
+    const more = document.createElement('button'); more.type = 'button'; more.id = 'mbMore'; more.className = 'mb-ib mb-only'; more.innerHTML = I('more', 20); more.title = 'More';
+    h.insertBefore(home, h.firstChild); home.insertAdjacentElement('afterend', tt);
+    const act = h.querySelector('.gk-act'); if(act) act.insertBefore(more, act.firstChild);
+  }
+  if(!$('mbSheet')){
+    const s = document.createElement('div'); s.id = 'mbSheet'; s.className = 'mb-sheet-bg';
+    s.innerHTML = `<div class="mb-sheet" role="menu"><i class="mb-grab"></i>
+      <button type="button" data-gk="rep"><i>📄</i><span><b>Report</b><small>Combined report · print / PDF</small></span></button>
+      <button type="button" data-gk="info"><i>✎</i><span><b>Enquiry details</b><small>Client · capacity · description · selected by</small></span></button>
+      <button type="button" data-gk="scope"><i>▦</i><span><b>Parts</b><small id="mbScope">Gearbox · Shaft · Agitator</small></span></button>
+      <button type="button" data-home="new"><i>＋</i><span><b>New selection</b><small>Start a new enquiry</small></span></button>
+      <button type="button" data-gk="set"><i>⚙</i><span><b>Settings</b><small>Layout, appearance, data</small></span></button>
+      <button type="button" data-gk="theme"><i>◐</i><span><b>Light / dark</b><small>Switch the theme</small></span></button>
+      <button type="button" data-gk="close" class="mb-red"><i>✕</i><span><b>Close calculation</b><small>Go to the start page</small></span></button></div>`;
+    document.body.appendChild(s);
+  }
+}
+function curTab(){ if(document.body.classList.contains('home-open')) return 'home'; const a = document.querySelector('.tab-btn.active'); return a ? a.dataset.tab : 'calc'; }
+function paint(){
+  if(!R.classList.contains('gs-phone')) return;
+  const t = curTab();
+  document.querySelectorAll('#mbTabs [data-mb]').forEach(b => b.classList.toggle('on', b.dataset.mb === t));
+  const tt = $('mbTitle'); if(tt){
+    const cl = (($('clientName') || {}).value || '').trim(), eq = (($('equipDesc') || {}).value || '').trim(), sr = (($('gkSr') || {}).textContent || '');
+    tt.innerHTML = `<b>${escapeHtml(cl || 'New enquiry')}</b><small>${escapeHtml([eq, sr].filter(Boolean).join(' · ') || 'tap to add client & equipment')}</small>`;
+  }
+  const sc = $('mbScope'), gs = $('gkScope'); if(sc && gs) sc.textContent = gs.textContent;
+  // gearbox result rows: tap anywhere on the card
+  const h = $('gkHead'); if(h && h.offsetHeight) R.style.setProperty('--gkH', h.offsetHeight + 'px');
+}
+document.addEventListener('click', e => {
+  if(!R.classList.contains('gs-phone') || !e.target.closest) return;
+  const b = e.target.closest('#mbTabs [data-mb]');
+  if(b){
+    const k = b.dataset.mb;
+    if(k === 'home'){ try{ gsHomeShow(); }catch(x){} }
+    else { try{ gsHomeHide(); }catch(x){} const tb = document.querySelector(`.tab-btn[data-tab="${k}"]`); if(tb) tb.click(); window.scrollTo({top: 0}); }
+    setTimeout(paint, 30); return;
+  }
+  if(e.target.closest('#mbMore')){ $('mbSheet').classList.add('show'); return; }
+  const sh = $('mbSheet');
+  if(sh && sh.classList.contains('show') && (e.target === sh || e.target.closest('#mbSheet button'))) setTimeout(() => sh.classList.remove('show'), 0);
+  // whole gearbox card ticks the gearbox
+  const tr = e.target.closest('#resultsTable tr[data-idx]');
+  if(tr && !e.target.closest('input')){ const c = tr.querySelector('.rowchk'); if(c) c.click(); }
+});
+document.addEventListener('click', () => setTimeout(paint, 40));
+document.addEventListener('input', () => setTimeout(paint, 0));
+window.addEventListener('resize', () => { clearTimeout(window.__mbR); window.__mbR = setTimeout(apply, 150); });
+window.gsPhoneApply = apply;
+// Settings → "Screen layout": Auto (by screen size) / Phone / Desktop
+function devRow(){
+  document.querySelectorAll('.ap-row:has([data-ap="applayout"])').forEach(r => {
+    if(r.nextElementSibling && r.nextElementSibling.classList.contains('ap-device')) return;
+    const d = document.createElement('div'); d.className = 'ap-row ap-device';
+    d.innerHTML = '<span>Screen layout</span><div class="ap-seg" data-mbdev><button type="button" data-v="auto">⟳ Auto</button><button type="button" data-v="phone">▯ Phone</button><button type="button" data-v="desktop">▭ Desktop</button></div>';
+    r.insertAdjacentElement('afterend', d);
+  });
+  const p = pref(); document.querySelectorAll('[data-mbdev] button').forEach(b => b.classList.toggle('on', b.dataset.v === p));
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-mbdev] button'); if(!b) return;
+  try{ const u = JSON.parse(localStorage.getItem('gearselect-ui') || '{}'); u.device = b.dataset.v; localStorage.setItem('gearselect-ui', JSON.stringify(u)); }catch(x){}
+  devRow(); apply();
+});
+devRow(); setTimeout(devRow, 1000); document.addEventListener('click', () => setTimeout(devRow, 50));
+setInterval(paint, 1500);
+apply(); setTimeout(apply, 600);
+})();
+
+</script>
 </body>
 </html>
